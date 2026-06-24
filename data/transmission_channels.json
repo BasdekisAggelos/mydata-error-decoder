@@ -1,0 +1,40 @@
+{
+  "_purpose": "myDATA has ONE invoiceType codespace (see invoice_types.json) but THREE different transmission realities behind it. An accountant asking 'why isn't my receipt in myDATA' or 'why did my ERP reject this' often has the wrong mental model of who is supposed to be sending what — this file is the answer key.",
+  "_sources": [
+    "AADE myDATA REST API Documentation v2.0.1, section 5.3 (invoiceType field, valid value list) and Appendix 8.9 (E3 income classification codes 8-10: 'Έσοδα Λιανικών ΦΗΜ ΑΑΔΕ_1/_2' marked 'read-only, not a valid value for transmission via ERP/Provider')",
+    "https://www.oenet.gr/forologika/eidiko-kathestos-foroloyiseis-metapoliton-metaxeirismenwn-aytokinitwn/pws-diabibazoun-ta-parastatika-esodwn-lianikis-oi-epixeiriseis-sto-mydata",
+    "https://www.taxheaven.gr/news/68292/tropopoihsh-ths-apofashs-gia-toys-paroxoys-hlektronikhs-timologhshs-deltio-paraggelias-estiashs-kai-ypoxrewsh-enarmonishs-entos-15-hmerwn-me-tis-nees-ekdoseis-mydata"
+  ],
+  "channels": [
+    {
+      "channel": "main_invoices_api",
+      "method": "SendInvoices (the standard myDATA Invoices endpoint)",
+      "covers": ["1.1-7.1 (regular B2B/B2C invoices)", "14.x, 15.1, 16.1, 17.x (expense/adjustment entries)", "9.1, 9.2, 9.3, 10.1, 10.2 (delivery notes — submission only, see delivery_note_lifecycle below for what happens after)", "8.6 (restaurant order ticket / Δελτίο Παραγγελίας Εστίασης)", "11.1-11.5 (retail receipts) — ONLY for entities with no mandatory cash-register (ΦΗΜ) obligation"],
+      "error_source": "aade_error_codes.json (the main spec's error codes 100-409)"
+    },
+    {
+      "channel": "esend_transmission",
+      "method": "ESEND (\"το πληροφοριακό σύστημα των ΦΗΜ\") — a SEPARATE AADE system from the main myDATA invoices API. Since 01/11/2024 (mandatory since 01/04/2024 transition), the certified ΦΗΜ (cash-register/fiscal signing device — the hardware itself, via its own embedded network module) transmits retail receipt data to ESEND directly, which then forwards consolidated daily summaries into myDATA. IMPORTANT correction (2026-06-24, user caught this): this has NOTHING to do with the ERP/order-management software (παραγγελιοληψία — e.g. a restaurant's order-taking app) that may sit in front of the ΦΗΜ. The ERP only talks LOCALLY to the ΦΗΜ to request that a receipt be cut/signed — it has no role in, no visibility into, and no error surface for the ESEND transmission step, which the ΦΗΜ device handles entirely on its own. Don't describe this as \"POS/ERP software transmits to ESEND\" — it's the ΦΗΜ alone.",
+      "covers": ["11.1 ΑΛΠ and 11.2 ΑΠΥ retail receipts, for any entity WITH mandatory ΦΗΜ/cash-register integration to AADE"],
+      "timing": "1 minute to 24 hours after issuance, per AADE's own configured schedule — not configurable by the business",
+      "key_fact": "ESEND creates one consolidated summary per day/receipt-type/facility, which then appears in myDATA as read-only 'Έσοδα Λιανικών ΦΗΜ ΑΑΔΕ_1' / 'ΦΗΜ ΑΑΔΕ_2' classification entries (E3 classification category codes 8 and 9). Those E3 codes are NOT valid for the ERP/Provider to submit directly to the main myDATA invoices API — if a vendor's software errors trying to push a code-8/9 classification via SendInvoices (not ESEND), that's the actual bug, and that error comes from aade_error_codes.json, not here.",
+      "deviation_handling": "Έσοδα Λιανικών ΦΗΜ Επιχείρησης Απόκλιση (E3 classification code 10) exists specifically for when the business's own books don't match what ESEND/ΦΗΜ reported — that's the field/flow to point an accountant to when they say 'my receipts don't match myDATA'. Separate from any ESEND transmission-error itself.",
+      "error_source": "esend_error_codes.json (codes 1-7 ONLY — a completely different, much smaller protocol from both other codespaces: a file-transfer protocol per Απόφαση Α.1024/2020, implemented in certified ΦΗΜ/cash-register firmware, not typically something the accountant's own ERP UI surfaces directly).",
+      "_sources_2026_06_24": [
+        "https://www.aade.gr/teleytaia-nea-mydata/odigies-heirismoy-diasyndesis-esend-mydata",
+        "https://www.vatupdate.com/2024/12/22/aade-initiates-retail-revenue-transmission-to-mydata-via-esend/",
+        "https://www.mygalaxy.gr/el/Retail_eSendSynopsis",
+        "https://www.taxheaven.gr/circulars/32297/a-1024-2020",
+        "https://wiki.prosvasis.com/pages/viewpage.action?pageId=22250233"
+      ]
+    },
+    {
+      "channel": "delivery_note_lifecycle",
+      "method": "RegisterTransfer, ConfirmDeliveryOutcome, RejectDeliveryNote, GetDeliveryNoteStatus, GenerateGroupQRCode, RequestGroupQRDetails — a SEPARATE document/API from the main spec",
+      "covers": ["What happens AFTER a 9.1/9.2/9.3 or 10.1/10.2 delivery note has already been submitted via main_invoices_api: tracking it in transit, confirming delivery outcome, rejecting it, generating/checking QR codes for carrier handoff."],
+      "key_fact": "Digital delivery notes are mandatory since 01/12/2025 (per AADE decision) — this is not an optional/future feature, every business issuing delivery notes goes through this lifecycle.",
+      "error_source": "delivery_note_error_codes.json (codes 100, 800-824 — a completely separate numbering space from aade_error_codes.json, even though some codes share the same numbers)"
+    }
+  ],
+  "_accountant_facing_summary": "Invoices and B2B documents → you/your ERP send them directly (main_invoices_api). Delivery notes → your ERP sends the note itself, then a separate lifecycle (pickup/in-transit/delivered/rejected) is tracked through different methods with their own error codes. Restaurant order tickets (8.6) → also sent by your ERP, same channel as invoices, tied to POS/EPOS payment-signature rules (Α.1155/2023). Retail receipts (ΑΛΠ/ΑΠΥ) → if you have a certified cash register (ΦΗΜ), the ΦΗΜ DEVICE ITSELF transmits them to ESEND (a separate AADE system from the main myDATA API) — your ERP/order-management software (παραγγελιοληψία) is a completely separate system that only talks locally to the ΦΗΜ to request a receipt; it has no part in the ESEND step. ESEND then forwards the daily summary into myDATA. Only businesses without a cash-register obligation submit 11.x types manually via the main API instead."
+}

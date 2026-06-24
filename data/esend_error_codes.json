@@ -1,0 +1,56 @@
+{
+ "_source": "ΑΑΔΕ Απόφαση Α.1024/2020 (ΦΕΚ Β' 317/06-02-2020), Άρθρο 2.9 \"Πίνακας λαθών\" — supplementary technical specifications for the communication/encryption protocol between certified ΦΗΜ cash registers and the ESEND information system, building on ΠΟΛ 1166/2018. https://www.taxheaven.gr/circulars/32297/a-1024-2020 ; cross-checked against https://wiki.prosvasis.com/pages/viewpage.action?pageId=22250233",
+ "_note": "COMPLETELY DIFFERENT PROTOCOL from the main myDATA REST API (aade_error_codes.json) and the delivery-note REST API (delivery_note_error_codes.json) — this is a file-transfer protocol (S.TXT/S.TMP daily-closure 'Z' files, AES-256 encrypted) implemented ENTIRELY by the certified ΦΗΜ (cash-register/fiscal signing device) FIRMWARE. Corrected 2026-06-24 (user caught this): this has NOTHING to do with the ERP / order-management software (παραγγελιοληψία) that may sit in front of the ΦΗΜ — that's a completely separate system which only talks locally to the ΦΗΜ to request a receipt be cut. The ERP has no part in, no visibility into, and no error surface for ESEND transmission; these errors surface only at the ΦΗΜ device itself (its own display/printer/log), never inside the accounting software's own error messages. Error responses are 3 fields delimited by ';': literal 'ERR', the numeric code below, then a parameter (e.g. the last submitted Z number). Codes are 1-7 only (no 100s/200s/300s — do not confuse with the other two codespaces). If one of these surfaces, the cause is almost always a hardware/firmware/network issue at the cash-register level, not a data-entry mistake in the accounting/order software.",
+ "_el_plain_pass": "Plain-Greek el_plain field added 2026-06-24, hand-written against the codes confirmed above. Researched at user's request after they corrected a wrong claim that retail receipts have no transmission API at all — they're sent by the ΦΗΜ device to ESEND, a separate AADE system, and CAN fail with these codes.",
+ "operational_errors": [
+  {
+   "code": 1,
+   "message_el": "Λάθος ονομασία αρχείου S.TXT ή S.TMP",
+   "message_en": "Invalid S.TXT or S.TMP filename",
+   "el_plain": "Το αρχείο που έστειλε η ταμειακή μηχανή προς το ESEND έχει λάθος όνομα — π.χ. λάθος αριθμό χαρακτήρων ή λάθος τμήμα μέσα στο όνομα του αρχείου S.TXT/S.TMP. Αυτό είναι θέμα του firmware/λογισμικού της ταμειακής μηχανής, όχι κάτι που διορθώνει ο λογιστής χειροκίνητα — επικοινωνήστε με τον τεχνικό/πάροχο του ΦΗΜ.",
+   "en_plain": "The file that the cash register sent to ESEND has an invalid filename — e.g. the wrong number of characters or a wrong segment within the S.TXT/S.TMP filename. This is a firmware/cash-register software issue, not something an accountant fixes by hand — contact the technician/provider of the certified cash register (FHM)."
+  },
+  {
+   "code": 2,
+   "message_el": "Λάθος S/N Δ.Δ.",
+   "message_en": "Invalid device serial number",
+   "el_plain": "Ο σειριακός αριθμός (S/N) της ταμειακής μηχανής που στάλθηκε δεν είναι έγκυρος — π.χ. δεν είναι καταχωρημένος στο μητρώο της ΑΑΔΕ ή περιέχει μη λατινικούς χαρακτήρες. Ελέγξτε ότι η ταμειακή μηχανή είναι σωστά δηλωμένη/καταχωρημένη στην ΑΑΔΕ με τον ακριβή σειριακό αριθμό της.",
+   "en_plain": "The serial number (S/N) of the cash register that was sent is not valid — e.g. it isn't registered in AADE's registry, or it contains non-Latin characters. Check that the cash register is correctly declared/registered with AADE with its exact serial number."
+  },
+  {
+   "code": 3,
+   "message_el": "Το Ζ έχει ήδη υποβληθεί",
+   "message_en": "Z report already submitted",
+   "el_plain": "Το δελτίο ημερήσιας κλείσιμο (αναφορά Ζ) με αυτόν τον αριθμό έχει ήδη σταλεί στο ESEND — προσπαθείτε να το ξαναστείλετε. Η απάντηση περιλαμβάνει τον αριθμό του τελευταίου υποβληθέντος Ζ· συνήθως είναι θέμα διπλής αποστολής από το ΦΗΜ, όχι κάτι που χρειάζεται διόρθωση στα βιβλία.",
+   "en_plain": "The daily closing report (Z report) with this number has already been sent to ESEND — you're trying to resend it. The response includes the number of the last submitted Z report; this is usually a duplicate-submission issue at the cash register level, not something that needs correcting in the books."
+  },
+  {
+   "code": 4,
+   "message_el": "Λείπει το προηγούμενο Ζ",
+   "message_en": "Previous Z report missing",
+   "el_plain": "Η ταμειακή μηχανή προσπαθεί να στείλει ένα Ζ, αλλά λείπει το προηγούμενο Ζ που έπρεπε να έχει προηγηθεί — η σειρά αρίθμησης των ημερήσιων κλεισιμάτων έχει «κενό». Η απάντηση δείχνει τον αριθμό του τελευταίου Ζ που όντως παραλήφθηκε· χρειάζεται να βρεθεί/σταλεί το Ζ που λείπει πριν συνεχίσει η μηχανή κανονικά.",
+   "en_plain": "The cash register is trying to send a Z report, but the previous Z report that should have come before it is missing — there's a 'gap' in the daily closing sequence. The response shows the number of the last Z report actually received; the missing Z needs to be found/sent before the machine can continue normally."
+  },
+  {
+   "code": 5,
+   "message_el": "Πιθανό λάθος στην κωδικοποίηση/κρυπτογράφηση",
+   "message_en": "Probable encoding/encryption error",
+   "el_plain": "Τα δεδομένα που στάλθηκαν φαίνεται να έχουν πρόβλημα στην κρυπτογράφηση (AES-256) ή την κωδικοποίησή τους — πιθανό bug/απαρχαιωμένη έκδοση στο firmware της ταμειακής μηχανής. Χρειάζεται έλεγχος/ενημέρωση από τον τεχνικό του ΦΗΜ, δεν διορθώνεται από τον λογιστή.",
+   "en_plain": "The data sent appears to have a problem with its encryption (AES-256) or encoding — likely a bug/outdated version in the cash register's firmware. This needs to be checked/updated by the cash register's technician, not fixed by the accountant."
+  },
+  {
+   "code": 6,
+   "message_el": "Δεν συμφωνούν οι υπογραφές με το d.txt ή το d.tmp",
+   "message_en": "Signature mismatch against d.txt/d.tmp",
+   "el_plain": "Η ψηφιακή υπογραφή των δεδομένων δεν ταιριάζει με το αρχείο ημερήσιου κατακερματισμού (d.txt/d.tmp) — ένδειξη αλλοίωσης δεδομένων στη μεταφορά ή προβλήματος στο firmware. Τεχνικό θέμα της ταμειακής μηχανής/του παρόχου της, όχι λάθος καταχώρησης.",
+   "en_plain": "The digital signature of the data doesn't match the daily hash file (d.txt/d.tmp) — an indication of data corruption in transit or a firmware problem. A technical issue with the cash register/its provider, not a data-entry mistake."
+  },
+  {
+   "code": 7,
+   "message_el": "Πολύ γρήγορη αποστολή δεδομένων, επαναλάβατε",
+   "message_en": "Transmission too rapid, retry",
+   "el_plain": "Η ταμειακή μηχανή στέλνει δεδομένα πιο συχνά απ' όσο επιτρέπει το ESEND — ρυθμιστικό όριο (rate limit), όχι σφάλμα στα δεδομένα. Η λύση είναι απλά να ξαναπροσπαθήσει η μηχανή μετά από λίγο· αν επαναλαμβάνεται συνεχώς, είναι θέμα ρύθμισης χρονισμού στο firmware.",
+   "en_plain": "The cash register is sending data more frequently than ESEND allows — a rate limit, not a data error. The fix is simply for the machine to retry after a short while; if it keeps happening repeatedly, it's a timing-configuration issue in the firmware."
+  }
+ ]
+}

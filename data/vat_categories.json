@@ -1,0 +1,16 @@
+{
+  "_source": "AADE myDATA REST API Documentation v2.0.1 (March 2026, official), Appendix 8.2 Κατηγορία Φ.Π.Α. — re-checked against v1.0.6.",
+  "_diff_vs_v1.0.6": "Codes 9 and 10 are new in v2.0.1 (ν.5057/2023 article 31 special rates) — did not exist at all in v1.0.6's 8-row table.",
+  "categories": [
+    { "code": 1, "description_en": "VAT rate 24%", "rate": "24%" },
+    { "code": 2, "description_en": "VAT rate 13%", "rate": "13%" },
+    { "code": 3, "description_en": "VAT rate 6%", "rate": "6%" },
+    { "code": 4, "description_en": "VAT rate 17%", "rate": "17%" },
+    { "code": 5, "description_en": "VAT rate 9%", "rate": "9%" },
+    { "code": 6, "description_en": "VAT rate 4%", "rate": "4%" },
+    { "code": 7, "description_en": "Without VAT", "rate": "0%" },
+    { "code": 8, "description_en": "Records without VAT (e.g. Payroll, Amortisations)", "rate": "-" },
+    { "code": 9, "description_en": "VAT rate 3% (article 31 of law 5057/2023)", "rate": "3%" },
+    { "code": 10, "description_en": "VAT rate 4% (article 31 of law 5057/2023)", "rate": "4%" }
+  ]
+}

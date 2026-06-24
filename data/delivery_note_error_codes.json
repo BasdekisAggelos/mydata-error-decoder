@@ -1,0 +1,284 @@
+{
+ "_source": "AADE \"Τεχνική περιγραφή διεπαφών REST API για διαβίβαση & λήψη δεδομένων Ψηφιακής Διακίνησης Αγαθών\" (Digital Delivery Note REST API), v2.0.1 official, March 2026: https://www.aade.gr/sites/default/files/2026-03/myDATA%20API%20Documentation_DeliveryNote_v2.0.1_official.pdf",
+ "_note": "Separate document and SEPARATE code numbering space from the main myDATA API spec (aade_error_codes.json). Code 100 and 800-824 here have nothing to do with code 100/800+ elsewhere — always disambiguate by which method/doc the error came from (RegisterTransfer, ConfirmDeliveryOutcome, RejectDeliveryNote, GetDeliveryNoteStatus, GenerateGroupQRCode, RequestGroupQRDetails are the delivery-note-specific methods this doc covers). Digital delivery notes (Ψηφιακή Διακίνηση Αγαθών) became a mandatory myDATA flow in 2026, so this is now in-scope, not optional — see invoice types 9.1-9.3, 10.1-10.2, 8.6 in invoice_types.json and error codes 281/283 in aade_error_codes.json for the overlap points with the main spec.",
+ "technical_errors": [
+  {
+   "code": null,
+   "http_status": "HTTP 401 UNAUTHORIZED",
+   "message_el": "Λείπει η κεφαλίδα Aade-user-id",
+   "message_en": "Aade-user-id header is missing",
+   "el_plain": "Λείπει από το αίτημα η κεφαλίδα Aade-user-id — το λογισμικό δεν έστειλε τα στοιχεία σύνδεσης.",
+   "en_plain": "Aade-user-id header is missing from the request — the software didn't send the login credentials."
+  },
+  {
+   "code": null,
+   "http_status": "HTTP 401 UNAUTHORIZED",
+   "message_el": "Το κλειδί πρόσβασης δεν αντιστοιχεί στο δεδομένο αναγνωριστικό χρήστη (User Id)",
+   "message_en": "Access Key does not correspond to given User Id",
+   "el_plain": "Το Access Key δεν αντιστοιχεί στο User Id που δηλώνετε — ελέγξτε τα διαπιστευτήρια.",
+   "en_plain": "The Access Key doesn't match the User Id you're providing — check your credentials."
+  },
+  {
+   "code": null,
+   "http_status": "HTTP 400 BAD_REQUEST",
+   "message_el": "Περάστε το MARK στις παραμέτρους ή στο σώμα του http αιτήματος",
+   "message_en": "Please pass mark in the request parameters or body",
+   "el_plain": "Λείπει το MARK (αριθμός καταχώρησης) του παραστατικού διακίνησης από το αίτημα.",
+   "en_plain": "The MARK (registration number) of the delivery note document is missing from the request."
+  },
+  {
+   "code": null,
+   "http_status": "HTTP 400 BAD_REQUEST",
+   "message_el": "Γενικό Σφάλμα Εξαίρεσης",
+   "message_en": "General Exception Error",
+   "el_plain": "Γενικό, μη κατηγοριοποιημένο σφάλμα — δοκιμάστε ξανά ή δείτε το log του λογισμικού.",
+   "en_plain": "A generic, unclassified error — try again or check your software's log."
+  }
+ ],
+ "operational_errors": [
+  {
+   "code": 100,
+   "status_code_type": "XMLSyntaxError",
+   "element": "Application",
+   "message_el": "Σφάλμα επικύρωσης σύνταξης XML",
+   "message_en": "XML Syntax Validation Error",
+   "el_plain": "Το XML που στείλατε για τη διακίνηση έχει λάθος στη σύνταξη του — τεχνικό πρόβλημα στο ίδιο το αρχείο, πριν ελεγχθεί το περιεχόμενο.",
+   "en_plain": "The XML you submitted for the delivery note has a syntax error — a technical problem in the file itself, before the content is even checked."
+  },
+  {
+   "code": 800,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου (RegisterTransfer, ConfirmDeliveryOutcome) δεν επιτρέπεται λόγω της τρέχουσας κατάστασης της διακίνησης (π.χ. λάθος status)",
+   "message_en": "The method call (RegisterTransfer, ConfirmDeliveryOutcome) is not allowed due to the current state of the transaction (e.g. incorrect status)",
+   "el_plain": "Δεν μπορείτε να καλέσετε αυτή τη μέθοδο (π.χ. RegisterTransfer, ConfirmDeliveryOutcome) επειδή η διακίνηση βρίσκεται σε κατάσταση που δεν το επιτρέπει — π.χ. προσπαθείτε να καταχωρήσετε μεταφορά σε δελτίο που έχει ήδη παραδοθεί ή απορριφθεί. Ελέγξτε την τρέχουσα κατάσταση (status) του δελτίου πρώτα.",
+   "en_plain": "You can't call this method (e.g. RegisterTransfer, ConfirmDeliveryOutcome) because the delivery note is in a state that doesn't allow it — e.g. you're trying to register a transfer on a note that has already been delivered or rejected. Check the note's current status first."
+  },
+  {
+   "code": 801,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Το παραστατικό δεν μπορεί να ακυρωθεί λόγω της τρέχουσας κατάστασης διακίνησης (αφορά τη μέθοδο CancelDeliveryNote)",
+   "message_en": "Invoice cannot be canceled due to its current movement status (regards CancelDeliveryNote method)",
+   "el_plain": "Το παραστατικό δεν μπορεί να ακυρωθεί λόγω της τρέχουσας κατάστασης διακίνησής του (αφορά τη μέθοδο CancelDeliveryNote) — π.χ. έχει ήδη παραδοθεί.",
+   "en_plain": "The document cannot be cancelled given its current movement status (concerns the CancelDeliveryNote method) — e.g. it has already been delivered."
+  },
+  {
+   "code": 802,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Το παραστατικό δεν μπορεί να απορριφθεί λόγω της τρέχουσας κατάστασης διακίνησης (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Invoice cannot be rejected due to its current movement status (regards RejectDeliveryNote method)",
+   "el_plain": "Το παραστατικό δεν μπορεί να απορριφθεί λόγω της τρέχουσας κατάστασης διακίνησής του (αφορά RejectDeliveryNote).",
+   "en_plain": "The document cannot be rejected given its current movement status (concerns RejectDeliveryNote)."
+  },
+  {
+   "code": 803,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Ο χρήστης δεν μπορεί να απορρίψει το παραστατικό. Μόνο ο λήπτης έχει αυτό το δικαίωμα (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "The user cannot reject the invoice. Only the recipient has this right (regards RejectDeliveryNote method)",
+   "el_plain": "Μόνο ο λήπτης (παραλήπτης) του δελτίου έχει δικαίωμα να το απορρίψει — εσείς δεν είστε ο λήπτης σε αυτή την περίπτωση.",
+   "en_plain": "Only the recipient has the right to reject the delivery note (concerns RejectDeliveryNote) — you are not the recipient in this case."
+  },
+  {
+   "code": 804,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Το παραστατικό δεν μπορεί να απορριφθεί λόγω του τύπου του (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Invoice cannot be rejected due to its type (regards RejectDeliveryNote method)",
+   "el_plain": "Αυτό το παραστατικό δεν μπορεί να απορριφθεί λόγω του τύπου του — η RejectDeliveryNote δεν δουλεύει για κάθε τύπο παραστατικού.",
+   "en_plain": "This document cannot be rejected because of its type — RejectDeliveryNote doesn't work for every document type."
+  },
+  {
+   "code": 805,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου RegisterTransfer για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται λόγω του τύπου του: (π.χ 1.1 (με την ένδειξη isDeliveryNote = false), Δεν είναι παραστατικό διακίνησης)",
+   "message_en": "Cannot call RegisterTransfer for Invoice with MARK: {mark} because of its invoiceType: (e.g 1.1 (with isDeliveryNote = false), It is not deliveryNote)",
+   "el_plain": "Καλέσατε RegisterTransfer (καταχώρηση μεταφοράς) σε παραστατικό που δεν είναι δελτίο αποστολής (π.χ. απλό τιμολόγιο 1.1 χωρίς ένδειξη isDeliveryNote=true) — αυτή η μέθοδος δουλεύει μόνο για δελτία αποστολής.",
+   "en_plain": "You called RegisterTransfer (register transfer) on a document that isn't a delivery note (e.g. a plain invoice of type 1.1 without isDeliveryNote=true) — this method only works for delivery notes."
+  },
+  {
+   "code": 806,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Δεν βρέθηκε QR!",
+   "message_en": "Not Found QR!",
+   "el_plain": "Δεν βρέθηκε το QR κωδικό που δηλώσατε — ελέγξτε ότι είναι σωστός/ενεργός.",
+   "en_plain": "The QR code you specified was not found — check that it's correct/active."
+  },
+  {
+   "code": 807,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Μη έγκυρο QR!",
+   "message_en": "Invalid QR!",
+   "el_plain": "Το QR κωδικό που δηλώσατε δεν είναι έγκυρο (π.χ. λάθος μορφή).",
+   "en_plain": "The QR code you specified is not valid (e.g. wrong format)."
+  },
+  {
+   "code": 808,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Δεν βρέθηκε παραστατικό για αυτό το QR",
+   "message_en": "No Invoice found for this QR!",
+   "el_plain": "Δεν βρέθηκε κανένα παραστατικό που να αντιστοιχεί σε αυτό το QR.",
+   "en_plain": "No document was found that corresponds to this QR code."
+  },
+  {
+   "code": 809,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Το παραστατικό έχει ακυρωθεί",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The invoice has been cancelled",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης (ConfirmDeliveryOutcome) γιατί το παραστατικό έχει ακυρωθεί.",
+   "en_plain": "You cannot confirm the delivery outcome (ConfirmDeliveryOutcome) because the document has been cancelled."
+  },
+  {
+   "code": 810,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Το παραστατικό διακίνησης έχει απορριφθεί",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The delivery note has been rejected",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί το δελτίο αποστολής έχει ήδη απορριφθεί.",
+   "en_plain": "You cannot confirm the delivery outcome because the delivery note has already been rejected."
+  },
+  {
+   "code": 811,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Η παράδοση του έχει ολοκληρωθεί",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The delivery has already been completed",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί η παράδοση έχει ήδη ολοκληρωθεί — δεν επιτρέπεται δεύτερη επιβεβαίωση.",
+   "en_plain": "You cannot confirm the delivery outcome because the delivery has already been completed — a second confirmation isn't allowed."
+  },
+  {
+   "code": 812,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Η παράδοση του έχει δηλωθεί ότι έχει αποτύχει (δεν πραγματοποιήθηκε)",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The delivery has already been failed",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί έχει ήδη δηλωθεί ότι η παράδοση απέτυχε.",
+   "en_plain": "You cannot confirm the delivery outcome because the delivery has already been declared failed."
+  },
+  {
+   "code": 813,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Δεν έχει ξεκινήσει ακόμα η διακίνηση του. Τρέχουσα κατάσταση διακίνησης: Registered (Το παραστατικό διακίνησης έχει εκδοθεί επιτυχώς.)",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. It has not been dispatched yet. Current status: Registered",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί η διακίνηση δεν έχει ξεκινήσει ακόμα — βρίσκεται ακόμη στην κατάσταση 'Registered' (έχει εκδοθεί επιτυχώς αλλά δεν έχει σταλεί ακόμα προς παράδοση).",
+   "en_plain": "You cannot confirm the delivery outcome because the transport hasn't started yet — it's still in the 'Registered' status (the delivery note has been issued successfully but hasn't yet been dispatched)."
+  },
+  {
+   "code": 814,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Το πεδίο deliveredPackaging είναι υποχρεωτικό όταν το πεδίο outcome (αποτέλεσμα της παράδοσης) έχει την τιμή: PARTIAL! (αφορά τη μέθοδο ConfirmDeliveryOutcome)",
+   "message_en": "deliveredPackaging is required when outcome is PARTIAL! (regards ConfirmDeliveryOutcome method)",
+   "el_plain": "Όταν δηλώνετε ότι το αποτέλεσμα παράδοσης είναι PARTIAL (μερική παράδοση), είναι υποχρεωτικό να συμπληρώσετε και το πεδίο deliveredPackaging (τι ακριβώς παραδόθηκε) — λείπει.",
+   "en_plain": "When you declare the delivery outcome as PARTIAL (partial delivery), it's mandatory to also fill in the deliveredPackaging field (what exactly was delivered) — it's missing."
+  },
+  {
+   "code": 815,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Μη έγκυρη τιμή του πεδίου packagingType. Οι τιμές του πρέπει να είναι μεταξύ 1 και 6",
+   "message_en": "Invalid packagingType: {value}. Must be between 1 and 6",
+   "el_plain": "Η τιμή του πεδίου packagingType (τύπος συσκευασίας) πρέπει να είναι αριθμός από 1 έως 6 — έχετε βάλει εκτός εύρους τιμή.",
+   "en_plain": "The value of the packagingType field (packaging type) must be a number from 1 to 6 — you've entered a value outside that range."
+  },
+  {
+   "code": 816,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Μη έγκυρη τιμή του πεδίου quantity. Η τιμή του πρέπει να είναι μεγαλύτερη του 0",
+   "message_en": "Invalid quantity: {value}. Must be greater than 0",
+   "el_plain": "Η τιμή του πεδίου quantity (ποσότητα) πρέπει να είναι μεγαλύτερη του 0.",
+   "en_plain": "The value of the quantity field must be greater than 0."
+  },
+  {
+   "code": 817,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Μόνο ο μεταφορέας μπορεί να θέσει την τιμή NONE (αποτυχία παράδοσης) στο πεδίο outcome (αποτέλεσμα της παράδοσης) (αφορά τη μέθοδο ConfirmDeliveryOutcome)",
+   "message_en": "Only the carrier can set outcome to NONE (failed delivery)! (regards ConfirmDeliveryOutcome method)",
+   "el_plain": "Μόνο ο μεταφορέας (ο μετακινών τα αγαθά, όχι ο παραλήπτης) μπορεί να δηλώσει αποτέλεσμα παράδοσης NONE (αποτυχία παράδοσης).",
+   "en_plain": "Only the carrier can set the outcome field (delivery outcome) to NONE (failed delivery)."
+  },
+  {
+   "code": 818,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Ο λήπτης δεν μπορεί να θέσει την τιμή NONE (αποτυχία παράδοσης) στο πεδίο outcome (αποτέλεσμα της παράδοσης) στην περίπτωση Β2Β διακίνησης (αφορά τη μέθοδο ConfirmDeliveryOutcome)",
+   "message_en": "Recipient cannot set outcome to NONE in B2B scenario!! (regards ConfirmDeliveryOutcome method)",
+   "el_plain": "Σε σενάριο Β2Β (μεταξύ επιχειρήσεων), ο παραλήπτης δεν μπορεί να δηλώσει αποτέλεσμα παράδοσης NONE — αυτό το δικαίωμα έχει μόνο ο μεταφορέας.",
+   "en_plain": "In a B2B delivery scenario, the recipient cannot set the outcome to NONE — only the carrier has that right."
+  },
+  {
+   "code": 819,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Δεν επιτρέπεται η κλήση της μεθόδου ConfirmDeliveryOutcome. Ο μεταφορέας έχει ήδη δηλώσει παράδοση. Μόνο ο λήπτης μπορεί να την καλέσει για επιβεβαίωση παραλαβής",
+   "message_en": "Cannot confirm delivery outcome. The carrier has already declared the delivery. Only the recipient can confirm",
+   "el_plain": "Ο μεταφορέας έχει ήδη δηλώσει την παράδοση — μόνο ο παραλήπτης μπορεί τώρα να καλέσει ConfirmDeliveryOutcome για να επιβεβαιώσει την παραλαβή, όχι ξανά ο μεταφορέας.",
+   "en_plain": "The carrier has already declared the delivery — only the recipient can now call ConfirmDeliveryOutcome to confirm receipt, not the carrier again."
+  },
+  {
+   "code": 820,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Δεν βρέθηκε το ομαδικό (Group) QR ή έχει λήξει η διάρκεια του",
+   "message_en": "Group QR not found or has expired",
+   "el_plain": "Δεν βρέθηκε το ομαδικό (Group) QR κωδικό ή έχει λήξει η ισχύς του — π.χ. ένα QR για πολλαπλά δελτία αποστολής μαζί.",
+   "en_plain": "The Group QR code was not found, or it has expired — e.g. a QR code covering multiple delivery notes together."
+  },
+  {
+   "code": 821,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου RegisterTransfer για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Το παραστατικό έχει ακυρωθεί",
+   "message_en": "Cannot call RegisterTransfer for Invoice with MARK: {mark}. The invoice has been cancelled",
+   "el_plain": "Δεν μπορείτε να καταχωρήσετε μεταφορά (RegisterTransfer) επειδή το παραστατικό έχει ακυρωθεί.",
+   "en_plain": "You cannot register a transfer (RegisterTransfer) because the document has been cancelled."
+  },
+  {
+   "code": 822,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Η κλήση της μεθόδου RejectDeliveryNote για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται λόγω της τρέχουσας κατάστασης της διακίνησης του: {DeliveryStatus}. Μόνο παραστατικά στις καταστάσεις Registered, InTransit ή DeliveredByCarrier μπορούν να απορριφθούν",
+   "message_en": "Cannot call RejectDeliveryNote for Invoice with MARK: {mark} due to its current movement status: {DeliveryStatus}. Only Registered or InTransit or DeliveredByCarrier can be rejected",
+   "el_plain": "Δεν μπορείτε να απορρίψετε αυτό το παραστατικό (RejectDeliveryNote) λόγω της τρέχουσας κατάστασης διακίνησής του — μόνο παραστατικά στις καταστάσεις Registered, InTransit ή DeliveredByCarrier μπορούν να απορριφθούν.",
+   "en_plain": "You cannot reject this document (RejectDeliveryNote) because of its current movement status — only documents in the Registered, InTransit, or DeliveredByCarrier states can be rejected."
+  },
+  {
+   "code": 823,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Δεν επιτρέπονται και το QrUrl και το invoiceMark πεδίο (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Both QrUrl and invoiceMark are not allowed (regards RejectDeliveryNote method)",
+   "el_plain": "Δεν επιτρέπεται να δηλώσετε ΚΑΙ QrUrl ΚΑΙ invoiceMark μαζί σε αυτή τη μέθοδο (RejectDeliveryNote) — επιλέξτε το ένα από τα δύο.",
+   "en_plain": "You cannot specify BOTH QrUrl and invoiceMark together in this method (RejectDeliveryNote) — choose one or the other."
+  },
+  {
+   "code": 824,
+   "status_code_type": "ValidationError",
+   "element": "Application",
+   "message_el": "Απαιτείται είτε το QrUrl ή το invoiceMark πεδίο (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Either QrUrl or invoiceMark is required (regards RejectDeliveryNote method)",
+   "el_plain": "Απαιτείται είτε το QrUrl είτε το invoiceMark σε αυτή τη μέθοδο (RejectDeliveryNote) — δεν δηλώσατε κανένα από τα δύο.",
+   "en_plain": "Either QrUrl or invoiceMark is required in this method (RejectDeliveryNote) — you haven't supplied either."
+  },
+  {
+   "code": null,
+   "status_code_type": "TechnicalError",
+   "element": null,
+   "message_el": "Μη αναμενόμενο σφάλμα συνθήκης",
+   "message_en": "Unexpected condition error",
+   "el_plain": "Απροσδόκητο, μη κατηγοριοποιημένο σφάλμα συστήματος — δοκιμάστε ξανά· αν επαναλαμβάνεται επικοινωνήστε με τον πάροχο του λογισμικού σας.",
+   "en_plain": "An unexpected, unclassified system error — try again; if it keeps happening, contact your software provider."
+  }
+ ],
+ "_el_plain_pass": "Plain-Greek 'el_plain' field added to every code (2026-06-23), hand-written against the official message_el, paired with the main aade_error_codes.json pass."
+}

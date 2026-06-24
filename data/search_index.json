@@ -1,0 +1,1508 @@
+{
+ "entries": [
+  {
+   "space": "main",
+   "code": null,
+   "message_el": "Λείπει η κεφαλίδα Aade-user-id",
+   "message_en": "Aade-user-id header is missing",
+   "el_plain": "Λείπει από το αίτημα η κεφαλίδα Aade-user-id — συνήθως σημαίνει ότι το λογισμικό σας δεν έστειλε καθόλου τα στοιχεία σύνδεσης στο myDATA. Ελέγξτε τις ρυθμίσεις API key/User Id στο πρόγραμμά σας.",
+   "en_plain": "Aade-user-id header is missing from the request — this usually means your software didn't send any login credentials to myDATA at all. Check the API key / User Id settings in your software."
+  },
+  {
+   "space": "main",
+   "code": null,
+   "message_el": "Το κλειδί πρόσβασης δεν αντιστοιχεί στο δεδομένο αναγνωριστικό χρήστη (User Id)",
+   "message_en": "Access Key does not correspond to given User Id",
+   "el_plain": "Το Access Key (κλειδί πρόσβασης) που στέλνετε δεν αντιστοιχεί στο User Id που δηλώνετε — συχνά σημαίνει ότι έχετε βάλει λάθος συνδυασμό διαπιστευτηρίων (π.χ. κλειδί από άλλη επιχείρηση/περιβάλλον test-production). Ελέγξτε τα στοιχεία στο taxisnet/myDATA.",
+   "en_plain": "The Access Key you're sending doesn't match the User Id you're providing — this often means you've mixed up a set of credentials (e.g. a key from a different business, or from the test environment instead of production). Check your taxisnet/myDATA credentials."
+  },
+  {
+   "space": "main",
+   "code": null,
+   "message_el": "Περάστε το MARK στις παραμέτρους ή στο σώμα του http αιτήματος",
+   "message_en": "Please pass mark in the request parameters or body",
+   "el_plain": "Η κλήση χρειάζεται το MARK (τον αριθμό καταχώρησης myDATA) του παραστατικού και δεν το βρήκε πουθενά στο αίτημα. Συνήθως είναι bug στο λογισμικό — λείπει το MARK από το αίτημα αναζήτησης/ακύρωσης.",
+   "en_plain": "The call needs the MARK (the myDATA registration number assigned to a submitted document) and it wasn't found anywhere in the request. This is usually a software bug — the MARK is missing from the lookup/cancellation request."
+  },
+  {
+   "space": "main",
+   "code": null,
+   "message_el": "Γενικό Σφάλμα Εξαίρεσης",
+   "message_en": "General Exception Error",
+   "el_plain": "Γενικό, μη κατηγοριοποιημένο σφάλμα — δεν δίνει λεπτομέρειες. Δείτε αν υπάρχει λεπτομερέστερο μήνυμα στο log του λογισμικού σας ή δοκιμάστε ξανά την αποστολή.",
+   "en_plain": "A generic, unclassified error with no further detail. Check whether your software's log shows a more detailed message, or try resending."
+  },
+  {
+   "space": "main",
+   "code": 101,
+   "message_el": "Σφάλμα επικύρωσης σύνταξης XML",
+   "message_en": "XML Syntax Validation Error",
+   "el_plain": "Το XML που στείλατε δεν είναι σωστά διαμορφωμένο (έχει λάθος στη σύνταξη) — το ίδιο το αρχείο έχει τεχνικό πρόβλημα πριν καν ελέγξει η ΑΑΔΕ το περιεχόμενο του παραστατικού. Συνήθως είναι θέμα του λογισμικού/εκδότη, όχι κάτι που διορθώνετε εσείς χειροκίνητα.",
+   "en_plain": "The XML you submitted isn't well-formed (there's a syntax error) — the file itself has a technical problem before AADE even checks the content of the document. This is usually an issue with the software/issuer side, not something you fix by hand."
+  },
+  {
+   "space": "main",
+   "code": 102,
+   "message_el": "Ο ΑΦΜ {ΑΦΜ} δεν ανήκει σε ενεργή εταιρεία",
+   "message_en": "Vat number {vatNumber} does not belong to active corporation",
+   "el_plain": "Ο ΑΦΜ που δηλώσατε δεν αντιστοιχεί σε ενεργή επιχείρηση στο μητρώο της ΑΑΔΕ — π.χ. έχει διαγραφεί, έχει διακόψει εργασίες, ή έχετε βάλει λάθος ΑΦΜ. Ελέγξτε το ΑΦΜ που γράψατε.",
+   "en_plain": "The VAT number (AFM) you provided doesn't correspond to an active business in AADE's registry — e.g. it has been deregistered, has ceased operations, or you entered the wrong AFM. Check the AFM you entered."
+  },
+  {
+   "space": "main",
+   "code": 103,
+   "message_el": "Περάστε το MARK στις παραμέτρους αιτήματος",
+   "message_en": "Please pass mark in the request parameters",
+   "el_plain": "Η κλήση χρειάζεται το MARK (αριθμό καταχώρησης myDATA) στις παραμέτρους του αιτήματος και δεν το βρήκε. Τεχνικό θέμα του λογισμικού — λείπει παράμετρος.",
+   "en_plain": "The call needs the MARK (the myDATA registration number) in the request parameters and it wasn't found. A technical issue in the software — a parameter is missing."
+  },
+  {
+   "space": "main",
+   "code": 104,
+   "message_el": "Το αιτούμενο τιμολόγιο δεν βρέθηκε",
+   "message_en": "Requested Invoice was not found",
+   "el_plain": "Ψάξατε για ένα τιμολόγιο με συγκεκριμένο MARK αλλά δεν βρέθηκε στο myDATA — είτε γράψατε λάθος MARK, είτε το παραστατικό δεν έχει σταλεί ποτέ, είτε αναζητάτε σε λάθος περιβάλλον (π.χ. test αντί production).",
+   "en_plain": "You searched for an invoice with a specific MARK but it wasn't found in myDATA — either the MARK was entered wrong, the document was never actually sent, or you're searching in the wrong environment (e.g. test instead of production)."
+  },
+  {
+   "space": "main",
+   "code": 105,
+   "message_el": "Ο ΑΦΜ χρήστη {ΑΦΜ} δεν είναι εξουσιοδοτημένος να εκτελέσει αυτήν τη μέθοδο για τον ΑΦΜ {ΑΦΜ}",
+   "message_en": "User VAT number {vatNumber} is not authorized to execute this method for VAT number {vatNumber}",
+   "el_plain": "Ο χρήστης που κάνει την κλήση δεν έχει δικαίωμα να εκτελέσει αυτή τη μέθοδο για τον ΑΦΜ που δηλώνεται — π.χ. προσπαθείτε να στείλετε στοιχεία για επιχείρηση που δεν σας έχει εξουσιοδοτήσει (δεν υπάρχει σχετική εξουσιοδότηση λογιστή/παρόχου στο myDATA). Διαφέρει από το 201 που είναι το ίδιο πρόβλημα αλλά μόνο για το αντικείμενο Τιμολόγιο.",
+   "en_plain": "The user making the call doesn't have permission to execute this method for the AFM (VAT number) given — e.g. you're trying to submit data for a business that hasn't authorized you (no relevant accountant/provider authorization exists in myDATA). Different from code 201, which is the same problem but scoped specifically to the Invoice object."
+  },
+  {
+   "space": "main",
+   "code": 201,
+   "message_el": "Ο ΑΦΜ χρήστη {ΑΦΜ} δεν είναι εξουσιοδοτημένος να εκτελέσει αυτήν τη μέθοδο",
+   "message_en": "User VAT number {vatNumber} is not authorized to execute this method",
+   "el_plain": "Ο ΑΦΜ που χρησιμοποιείτε για να συνδεθείτε δεν έχει δικαίωμα να στείλει/διαχειριστεί αυτό το συγκεκριμένο τιμολόγιο. Π.χ. λογιστικό γραφείο χωρίς ενεργή εξουσιοδότηση myDATA από τον πελάτη, ή πάροχος που προσπαθεί να ενεργήσει για ΑΦΜ που δεν τον έχει ορίσει ως πάροχό του.",
+   "en_plain": "The AFM (VAT number) you're using to log in doesn't have permission to send/manage this specific invoice. For example: an accounting firm without an active myDATA authorization from the client, or a software provider trying to act on behalf of an AFM that hasn't designated them as its provider."
+  },
+  {
+   "space": "main",
+   "code": 202,
+   "message_el": "Μη έγκυρος ελληνικός ΑΦΜ",
+   "message_en": "Invalid Greek VAT number",
+   "el_plain": "Ο ΑΦΜ που δηλώσατε δεν είναι έγκυρος ελληνικός ΑΦΜ — π.χ. λάθος αριθμός ψηφίων ή λάθος ψηφίο ελέγχου (checksum). Ελέγξτε τον ΑΦΜ πελάτη/προμηθευτή που έχετε καταχωρημένο.",
+   "en_plain": "The VAT number (AFM) you provided isn't a valid Greek AFM — e.g. wrong number of digits or wrong check digit (checksum). Check the customer's/supplier's AFM you have on file."
+  },
+  {
+   "space": "main",
+   "code": 203,
+   "message_el": "Η Ακαθάριστη Αξία δεν ταιριάζει με το άθροισμα της καθαρής αξίας συν τους φόρους",
+   "message_en": "Gross Value doesn't match with sum of net value plus taxes",
+   "el_plain": "Η Ακαθάριστη Αξία (σύνολο) του τιμολογίου δεν βγαίνει σωστά αν προσθέσετε την Καθαρή Αξία και τους φόρους (π.χ. ΦΠΑ) — κάποιο από τα τρία ποσά είναι λάθος. Παράδειγμα: καθαρή αξία 100€ + ΦΠΑ 24€ πρέπει να δίνει ακαθάριστη αξία 124€, όχι κάτι άλλο.",
+   "en_plain": "The Gross Value (total) of the invoice doesn't add up correctly when you sum the Net Value plus the taxes — one of the three amounts is wrong. Example: a net value of €100 + VAT of €24 should give a gross value of €124, not something else."
+  },
+  {
+   "space": "main",
+   "code": 204,
+   "message_el": "Το {Πεδίο} είναι υποχρεωτικό για αυτόν τον τύπο τιμολογίου",
+   "message_en": "{Field} is mandatory for this invoice type",
+   "el_plain": "Λείπει ένα πεδίο που είναι υποχρεωτικό γι' αυτόν τον τύπο τιμολογίου (το {Πεδίο} αντικαθίσταται με το όνομα του πεδίου στο πραγματικό μήνυμα σφάλματος, π.χ. CorrelatedInvoices). Δείτε ποιο πεδίο αναφέρει το μήνυμα και συμπληρώστε το.",
+   "en_plain": "A field that is mandatory for this invoice type is missing (the {Πεδίο} placeholder is replaced with the actual field name in the real error message, e.g. CorrelatedInvoices). Check which field the message names and fill it in."
+  },
+  {
+   "space": "main",
+   "code": 205,
+   "message_el": "Το {Πεδίο} είναι απαγορευμένο για αυτόν τον τύπο τιμολογίου",
+   "message_en": "{Field} is forbidden for this invoice type",
+   "el_plain": "Στείλατε ένα πεδίο που ΔΕΝ επιτρέπεται γι' αυτόν τον τύπο τιμολογίου (π.χ. βάλατε στοιχεία ενδοκοινοτικών συναλλαγών σε απλό εγχώριο τιμολόγιο). Αφαιρέστε το πεδίο που αναφέρει το μήνυμα.",
+   "en_plain": "You sent a field that is NOT allowed for this invoice type (e.g. you included intra-EU transaction details on a plain domestic invoice). Remove the field named in the message."
+  },
+  {
+   "space": "main",
+   "code": 206,
+   "message_el": "Μη αναμενόμενο τεχνικό σφάλμα για τη γραμμή τιμολογίων",
+   "message_en": "Unexpected technical error for invoice line",
+   "el_plain": "Απροσδόκητο τεχνικό σφάλμα σε μία γραμμή του τιμολογίου — δεν είναι σφάλμα λάθος-στοιχείων αλλά πρόβλημα στην ίδια την επεξεργασία της γραμμής από το myDATA. Δοκιμάστε ξανά την αποστολή· αν επαναλαμβάνεται, επικοινωνήστε με τον πάροχο του λογισμικού σας.",
+   "en_plain": "An unexpected technical error occurred on an invoice line — this isn't a data-entry error, it's a problem in how myDATA processed that line. Try resending; if it keeps happening, contact your software provider."
+  },
+  {
+   "space": "main",
+   "code": 207,
+   "message_el": "Το άθροισμα των καθαρών αξιών των γραμμών τιμολογίου δεν ταιριάζει με τη συνολική καθαρή αξία του τιμολογίου",
+   "message_en": "The sum of net values of the invoice lines doesn't match with total net value of the invoice",
+   "el_plain": "Αν προσθέσετε τις καθαρές αξίες όλων των γραμμών του τιμολογίου, το άθροισμα δεν ταιριάζει με τη συνολική καθαρή αξία που δηλώνετε στο τιμολόγιο. Ελέγξτε τα ποσά ανά γραμμή.",
+   "en_plain": "If you add up the net values of all the invoice lines, the total doesn't match the overall net value declared on the invoice. Check the per-line amounts."
+  },
+  {
+   "space": "main",
+   "code": 208,
+   "message_el": "Το άθροισμα των μικτών αξιών των γραμμών τιμολογίου δεν ταιριάζει με τη συνολική ακαθάριστη αξία του τιμολογίου",
+   "message_en": "The sum of gross values of the invoice lines doesn't match with total gross value of the invoice",
+   "el_plain": "Αν προσθέσετε τις μικτές (ακαθάριστες) αξίες όλων των γραμμών, το άθροισμα δεν ταιριάζει με τη συνολική ακαθάριστη αξία του τιμολογίου.",
+   "en_plain": "If you add up the gross values of all the invoice lines, the total doesn't match the overall gross value declared on the invoice."
+  },
+  {
+   "space": "main",
+   "code": 209,
+   "message_el": "Το άθροισμα του ποσού ΦΠΑ των γραμμών τιμολογίου δεν ταιριάζει με το συνολικό ποσό ΦΠΑ του τιμολογίου",
+   "message_en": "The sum of vat amount of the invoice lines doesn't match with total vat amount of the invoice",
+   "el_plain": "Αν προσθέσετε το ΦΠΑ όλων των γραμμών, το άθροισμα δεν ταιριάζει με το συνολικό ΦΠΑ που δηλώνετε στο τιμολόγιο.",
+   "en_plain": "If you add up the VAT of all the invoice lines, the total doesn't match the overall VAT amount declared on the invoice."
+  },
+  {
+   "space": "main",
+   "code": 210,
+   "message_el": "Το άθροισμα του παρακρατηθέντος ποσού των γραμμών τιμολογίου δεν ταιριάζει με το συνολικό παρακρατούμενο ποσό του τιμολογίου",
+   "message_en": "The sum of withheld amount of the invoice lines doesn't match with total withheld amount of the invoice",
+   "el_plain": "Αν προσθέσετε το παρακρατούμενο ποσό όλων των γραμμών, το άθροισμα δεν ταιριάζει με το συνολικό παρακρατούμενο ποσό του τιμολογίου.",
+   "en_plain": "If you add up the withheld amount of all the invoice lines, the total doesn't match the overall withheld amount declared on the invoice."
+  },
+  {
+   "space": "main",
+   "code": 211,
+   "message_el": "Η συναλλαγματική ισοτιμία πρέπει να είναι μεγαλύτερη από 0 όταν το νόμισμα δεν είναι ευρώ",
+   "message_en": "Exchange Rate must be greater than 0 when the currency is not Euro",
+   "el_plain": "Έχετε δηλώσει νόμισμα διαφορετικό από ευρώ αλλά η συναλλαγματική ισοτιμία είναι 0 ή κενή — πρέπει να συμπληρώσετε πραγματική ισοτιμία μεγαλύτερη του 0.",
+   "en_plain": "You've declared a currency other than Euro, but the exchange rate is 0 or blank — you need to enter an actual exchange rate greater than 0."
+  },
+  {
+   "space": "main",
+   "code": 212,
+   "message_el": "Το στοιχείο AA πρέπει να είναι αριθμός με τιμή μεταξύ 0 και 18446744073709551615 για εκδότη από την Ελλάδα",
+   "message_en": "AA element must be number with value between 0 and 18446744073709551615 for issuer from Greece",
+   "el_plain": "Ο Αύξων Αριθμός (ΑΑ) του παραστατικού πρέπει να είναι αριθμός μέσα σε ένα πολύ μεγάλο επιτρεπτό εύρος (0 έως περίπου 18,4 τρισεκατομμύρια) — στην πράξη αυτό σημαίνει ότι το ΑΑ που στείλατε είναι αρνητικό, δεκαδικό, ή με γράμματα/σύμβολα. Ελέγξτε τη σειρά/αριθμοδότηση του παραστατικού στο λογισμικό σας.",
+   "en_plain": "The serial number (AA) of the document must be a number within a very large allowed range (0 to roughly 18.4 quintillion) — in practice this means the AA you sent is negative, a decimal, or contains letters/symbols. Check the document's numbering sequence in your software."
+  },
+  {
+   "space": "main",
+   "code": 213,
+   "message_el": "Το {Πεδίο} πρέπει να έχει τιμή 0 για αυτόν τον τύπο τιμολογίου",
+   "message_en": "{Field} must have value 0 for this invoice type",
+   "el_plain": "Ένα συγκεκριμένο πεδίο πρέπει να έχει τιμή 0 γι' αυτόν τον τύπο τιμολογίου, αλλά εσείς έχετε βάλει διαφορετική τιμή. Δείτε ποιο πεδίο αναφέρει το μήνυμα.",
+   "en_plain": "A specific field must have the value 0 for this invoice type, but you've entered a different value. See which field the message names."
+  },
+  {
+   "space": "main",
+   "code": 214,
+   "message_el": "Το στοιχείο {Στοιχείο} πρέπει να αποσταλεί μόνο εάν είναι αληθές",
+   "message_en": "Element {Element} must be sent only if it is true",
+   "el_plain": "Ένα στοιχείο που είναι τύπου ναι/όχι (boolean) επιτρέπεται να σταλεί μόνο όταν είναι αληθές (true) — αν είναι false, καλύτερα να μην το στείλετε καθόλου παρά να το στείλετε ως false.",
+   "en_plain": "A field that is a yes/no (boolean) type may only be sent when it is true — if it's false, it's better not to send it at all rather than sending it as false."
+  },
+  {
+   "space": "main",
+   "code": 215,
+   "message_el": "Η κατηγορία ΦΠΑ πρέπει να έχει τιμή {τιμή} για αυτόν τον τύπο τιμολογίου [Πιθανές τιμές {τιμή}: {7, 8}]",
+   "message_en": "Vat category must have value {value} for this invoice type [Possible {value} values: {7, 8}]",
+   "el_plain": "Η κατηγορία ΦΠΑ πρέπει να έχει μία συγκεκριμένη τιμή γι' αυτόν τον τύπο τιμολογίου (π.χ. μόνο 7 ή 8, ανάλογα την περίπτωση) — εσείς έχετε βάλει διαφορετική κατηγορία ΦΠΑ. Δείτε τις επιτρεπτές τιμές στο ίδιο το μήνυμα σφάλματος.",
+   "en_plain": "The VAT category must have a specific value for this invoice type (e.g. only 7 or 8, depending on the case) — you've entered a different VAT category. See the allowed values listed in the error message itself."
+  },
+  {
+   "space": "main",
+   "code": 216,
+   "message_el": "Η κατηγορία ΦΠΑ πρέπει να έχει αξία διαφορετική από 8 για αυτόν τον τύπο τιμολογίου",
+   "message_en": "Vat category must have value other than 8 for this invoice type",
+   "el_plain": "Η κατηγορία ΦΠΑ δεν επιτρέπεται να είναι 8 (χωρίς ΦΠΑ/εξαιρούμενο) γι' αυτόν τον τύπο τιμολογίου — πρέπει να βάλετε πραγματική κατηγορία ΦΠΑ.",
+   "en_plain": "The VAT category may not be 8 (no VAT/exempt) for this invoice type — you must enter an actual VAT category."
+  },
+  {
+   "space": "main",
+   "code": 217,
+   "message_el": "Όταν η Κατηγορία ΦΠΑ έχει τιμή 7, το στοιχείο Κατηγορία Απαλλαγής ΦΠΑ είναι υποχρεωτικό",
+   "message_en": "When vatCategory has value 7, element vatExemptionCategory is mandatory",
+   "el_plain": "Όταν δηλώνετε Κατηγορία ΦΠΑ = 7 (απαλλαγή ΦΠΑ), είναι υποχρεωτικό να συμπληρώσετε και την Κατηγορία Απαλλαγής ΦΠΑ (τον λόγο/άρθρο απαλλαγής) — βλέπε vat_exemption_causes.json για τους 31 κωδικούς αιτίας απαλλαγής.",
+   "en_plain": "When you declare VAT Category = 7 (VAT exemption), it is mandatory to also fill in the VAT Exemption Category (the reason/article for the exemption) — see vat_exemption_causes.json for the 31 exemption reason codes."
+  },
+  {
+   "space": "main",
+   "code": 218,
+   "message_el": "Το Ποσό ΦΠΑ πρέπει να έχει τιμή 0 για αυτόν τον τύπο τιμολογίου",
+   "message_en": "Vat Amount must have value 0 for this invoice type",
+   "el_plain": "Το Ποσό ΦΠΑ πρέπει να είναι 0 γι' αυτόν τον τύπο τιμολογίου (π.χ. σε απαλλασσόμενα παραστατικά) αλλά εσείς έχετε βάλει μη μηδενικό ΦΠΑ.",
+   "en_plain": "The VAT Amount must be 0 for this invoice type (e.g. on exempt documents), but you've entered a non-zero VAT amount."
+  },
+  {
+   "space": "main",
+   "code": 219,
+   "message_el": "Το Όνομα Εκδότη απαγορεύεται για τον Εκδότη από την Ελλάδα",
+   "message_en": "Issuer Name is forbidden for Issuer from Greece",
+   "el_plain": "Όταν ο εκδότης είναι από Ελλάδα, δεν επιτρέπεται να συμπληρώνεται το πεδίο 'Όνομα Εκδότη' (το ΑΦΜ αρκεί, το όνομα τραβιέται αυτόματα από το μητρώο). Αφαιρέστε το.",
+   "en_plain": "When the issuer is from Greece, the 'Issuer Name' field must not be filled in (the AFM is enough — the name is pulled automatically from the registry). Remove it."
+  },
+  {
+   "space": "main",
+   "code": 220,
+   "message_el": "Το όνομα Αντισυμβαλλόμενος απαγορεύεται για τον Αντισυμβαλλόμενο από την Ελλάδα",
+   "message_en": "Counterpart Name is forbidden for Counterpart from Greece",
+   "el_plain": "Όταν ο αντισυμβαλλόμενος (πελάτης/προμηθευτής) είναι από Ελλάδα, δεν επιτρέπεται να συμπληρώνεται το όνομά του χειροκίνητα — μόνο ο ΑΦΜ. Αφαιρέστε το όνομα.",
+   "en_plain": "When the counterpart (customer/supplier) is from Greece, their name must not be entered manually — only the AFM. Remove the name."
+  },
+  {
+   "space": "main",
+   "code": 221,
+   "message_el": "Το {Πεδίο} είναι απαγορευμένο για τις γραμμές που έχουν Τύπο Στοιχείου Τιμολογίου = 2 για αυτόν τον τύπο τιμολογίου",
+   "message_en": "{Field} is forbidden for the lines that have invoiceDetailType = 2 for this invoice type",
+   "el_plain": "Σε γραμμές τιμολογίου με Τύπο Στοιχείου = 2 (συνήθως υπηρεσίες/φόροι/τέλη γραμμής) δεν επιτρέπεται το συγκεκριμένο πεδίο που αναφέρει το μήνυμα, γι' αυτόν τον τύπο τιμολογίου.",
+   "en_plain": "On invoice lines with Invoice Detail Type = 2 (usually services/line-level taxes/fees), the field named in the message is not allowed for this invoice type."
+  },
+  {
+   "space": "main",
+   "code": 222,
+   "message_el": "Το {Πεδίο} πρέπει να έχει τιμή μεγαλύτερη από 0 για αυτόν τον τύπο τιμολογίου",
+   "message_en": "{Field} must have value greater than 0 for this invoice type",
+   "el_plain": "Ένα πεδίο πρέπει να έχει τιμή μεγαλύτερη του 0 γι' αυτόν τον τύπο τιμολογίου, αλλά εσείς έχετε βάλει 0 ή αρνητικό αριθμό.",
+   "en_plain": "A field must have a value greater than 0 for this invoice type, but you've entered 0 or a negative number."
+  },
+  {
+   "space": "main",
+   "code": 223,
+   "message_el": "Μη υποστηριζόμενος τύπος τιμολογίου",
+   "message_en": "Unsupported invoice type",
+   "el_plain": "Ο τύπος τιμολογίου που δηλώσατε δεν υποστηρίζεται/δεν αναγνωρίζεται από το myDATA — ελέγξτε ότι χρησιμοποιείτε έγκυρο κωδικό τύπου παραστατικού (βλέπε invoice_types.json).",
+   "en_plain": "The invoice type you declared isn't supported/recognized by myDATA — check that you're using a valid document type code (see invoice_types.json)."
+  },
+  {
+   "space": "main",
+   "code": 224,
+   "message_el": "Επιτρέπονται φόροι είτε ανά γραμμή τιμολογίου είτε ανά τιμολόγιο (όχι και στα δύο)",
+   "message_en": "Taxes are allowed either per invoice line or per invoice (not in both)",
+   "el_plain": "Δεν μπορείτε να βάλετε φόρους ΚΑΙ ανά γραμμή τιμολογίου ΚΑΙ συνολικά στο τιμολόγιο — επιλέξτε το ένα ή το άλλο, όχι και τα δύο μαζί.",
+   "en_plain": "You can't apply taxes BOTH per invoice line AND at the invoice level — choose one or the other, not both together."
+  },
+  {
+   "space": "main",
+   "code": 225,
+   "message_el": "Το {Πεδίο} πρέπει να υπάρχει (δεν μπορεί να είναι κενό) καθώς το {Πεδίο} δεν είναι κενό (γραμμή τιμολογίου {Αριθμός Γραμμής})",
+   "message_en": "{Field} must exist (cannot be null) since the {Field} is not null (invoice line {lineNumber})",
+   "el_plain": "Ένα πεδίο που σχετίζεται με άλλο πεδίο πρέπει να συμπληρωθεί, επειδή το σχετικό πεδίο δεν είναι κενό σε συγκεκριμένη γραμμή τιμολογίου — π.χ. αν βάλατε ποσοστό κρατήσεων, πρέπει να βάλετε και το αντίστοιχο ποσό.",
+   "en_plain": "A field that depends on another field must be filled in, because the related field is not empty on a specific invoice line — e.g. if you entered a withholding percentage, you must also enter the corresponding amount."
+  },
+  {
+   "space": "main",
+   "code": 226,
+   "message_el": "Το άθροισμα του ποσού {Πεδίο} του τιμολογίου {ενότητα} δεν ταιριάζει με το συνολικό ποσό {Πεδίο} του τιμολογίου",
+   "message_en": "The sum of {field} amount of the invoice {section} doesn't match with total {field} amount of the invoice",
+   "el_plain": "Το άθροισμα ενός συγκεκριμένου ποσού (π.χ. κρατήσεις, χαρτόσημο) στις γραμμές δεν ταιριάζει με το συνολικό αντίστοιχο ποσό που δηλώνετε στο τιμολόγιο.",
+   "en_plain": "The sum of a specific amount (e.g. fees, stamp duty) across the lines doesn't match the corresponding total amount declared on the invoice."
+  },
+  {
+   "space": "main",
+   "code": 227,
+   "message_el": "Το {Πεδίο1} δεν μπορεί να υπάρχει (πρέπει να είναι κενό) καθώς το {Πεδίο1} είναι κενό (γραμμή τιμολογίου: {Αριθμός Γραμμής})",
+   "message_en": "{Field1} cannot exist (must be null) since the {Field1} is null (invoice line: {lineNumber})",
+   "el_plain": "Ένα πεδίο πρέπει να ΜΗΝ υπάρχει επειδή ένα σχετικό πεδίο είναι κενό σε συγκεκριμένη γραμμή — π.χ. αν δεν έχετε δηλώσει ποσοστό κράτησης, δεν πρέπει να δηλώσετε και ποσό κράτησης (και αντίστροφα). Αφορά ζεύγη πεδίων όπως feesAmount/feesPercentCategory, stampDutyAmount/stampDutyPercentCategory, withheldAmount/withheldPercentCategory.",
+   "en_plain": "A field must NOT be present because a related field is empty on a specific line — e.g. if you haven't entered a withholding percentage, you must not enter a withholding amount either (and vice versa). Applies to field pairs such as feesAmount/feesPercentCategory, stampDutyAmount/stampDutyPercentCategory, withheldAmount/withheldPercentCategory."
+  },
+  {
+   "space": "main",
+   "code": 228,
+   "message_el": "Το {Πεδίο} δεν είναι έγκυρο [Πιθανές τιμές {Πεδίο}: {UID, Τύπος Τιμολογίου}] [Αφορά μόνο τους παρόχους]",
+   "message_en": "{Field} is invalid [Possible {Field} values: {UID, InvoiceType}] [concerns only the providers]",
+   "el_plain": "Ένα πεδίο (συνήθως UID ή Τύπος Τιμολογίου) δεν έχει έγκυρη τιμή — αφορά μόνο παρόχους λογισμικού, όχι απλούς χρήστες/λογιστές.",
+   "en_plain": "A field (usually UID or Invoice Type) doesn't have a valid value — this concerns software providers only, not regular users/accountants."
+  },
+  {
+   "space": "main",
+   "code": 229,
+   "message_el": "Το {Πεδίο1} δεν είναι σωστό σύμφωνα με το δεδομένο: {Πεδίο2} (γραμμή τιμολογίου: {Αριθμός Γραμμής}) [Αφορά μόνο τους παρόχους]",
+   "message_en": "{Field1} is not correct according to the given: {Field2} (invoice line: {lineNumber}) [concerns only the providers]",
+   "el_plain": "Ένα ποσό (π.χ. κράτηση, χαρτόσημο) δεν είναι σωστό σε σχέση με το ποσοστό που έχετε δηλώσει για συγκεκριμένη γραμμή — αφορά μόνο παρόχους λογισμικού.",
+   "en_plain": "An amount (e.g. fees, stamp duty) doesn't match the percentage declared for a specific line — concerns software providers only."
+  },
+  {
+   "space": "main",
+   "code": 230,
+   "message_el": "Το {Πεδίο} είναι υποχρεωτικό για στοιχεία τιμολογίου (αριθμός) [Πιθανές τιμές {Πεδίο}: {Ταξινομήσεις E3, ταξινομήσεις ΦΠΑ}]",
+   "message_en": "{Field} is mandatory for invoice detail (number) [Possible {Field} values: {E3 classifications, VAT classifications}]",
+   "el_plain": "Ένα πεδίο είναι υποχρεωτικό για συγκεκριμένο αριθμητικό στοιχείο τιμολογίου (π.χ. ταξινομήσεις Ε3 ή ΦΠΑ) και λείπει.",
+   "en_plain": "A field is mandatory for a particular numeric invoice detail (e.g. E3 classifications or VAT classifications) and is missing."
+  },
+  {
+   "space": "main",
+   "code": 231,
+   "message_el": "Το {Πεδίο} απαγορεύεται για στοιχεία τιμολογίου (αριθμός) [Πιθανές τιμές {Πεδίο}: {Ταξινομήσεις E3, ταξινομήσεις ΦΠΑ}]",
+   "message_en": "{Field} is forbidden for invoice detail (number) [Possible {Field} values: {E3 classifications, VAT classifications}]",
+   "el_plain": "Ένα πεδίο απαγορεύεται για συγκεκριμένο αριθμητικό στοιχείο τιμολογίου (π.χ. ταξινομήσεις Ε3 ή ΦΠΑ) και το έχετε στείλει.",
+   "en_plain": "A field is forbidden for a particular numeric invoice detail (e.g. E3 classifications or VAT classifications) and you've sent it anyway."
+  },
+  {
+   "space": "main",
+   "code": 233,
+   "message_el": "UID: \"{uid}\" έχει ήδη σταλεί [Αφορά μόνο τους παρόχους]",
+   "message_en": "UID: \"{uid}\" has already been sent [concerns only the providers]",
+   "el_plain": "Το UID (μοναδικό αναγνωριστικό) του παραστατικού έχει ήδη σταλεί προηγουμένως — προσπαθείτε να στείλετε διπλό παραστατικό. Αφορά μόνο παρόχους λογισμικού.",
+   "en_plain": "The UID (unique identifier) of the document has already been sent previously — you're trying to send a duplicate document. Concerns software providers only."
+  },
+  {
+   "space": "main",
+   "code": 234,
+   "message_el": "Οι τιμές 7 ή 8 δεν επιτρέπονται για την κατηγορία ΦΠΑ για αυτόν τον τύπο τιμολογίου",
+   "message_en": "The values 7 or 8 are not allowed for Vat Category for this invoice type",
+   "el_plain": "Δεν επιτρέπονται οι κατηγορίες ΦΠΑ 7 (απαλλαγή) ή 8 (χωρίς ΦΠΑ) γι' αυτόν τον τύπο τιμολογίου — πρέπει να βάλετε κανονική κατηγορία ΦΠΑ με συντελεστή.",
+   "en_plain": "VAT categories 7 (exempt) or 8 (no VAT) are not allowed for this invoice type — you must enter a regular VAT category with a rate."
+  },
+  {
+   "space": "main",
+   "code": 235,
+   "message_el": "Ο εκδότης πρέπει να είναι διαφορετικός από τον αντισυμβαλλόμενο",
+   "message_en": "Issuer must be different from counterpart",
+   "el_plain": "Ο εκδότης και ο αντισυμβαλλόμενος (πελάτης/προμηθευτής) δεν μπορεί να είναι το ίδιο πρόσωπο/ΑΦΜ σε αυτό το παραστατικό.",
+   "en_plain": "The issuer and the counterpart (customer/supplier) cannot be the same person/AFM on this document."
+  },
+  {
+   "space": "main",
+   "code": 236,
+   "message_el": "Ο Αποστολέας (ΑΦΜ): \"{ΑΦΜ}\" πρέπει να είναι διαφορετικός από τον εκδότη (ΑΦΜ)",
+   "message_en": "The Sender (vatnumber): \"{afm}\" must be different from the issuer (vatnumber)",
+   "el_plain": "Ο Αποστολέας του παραστατικού (π.χ. ο πάροχος που το διαβιβάζει) δεν μπορεί να έχει τον ίδιο ΑΦΜ με τον εκδότη.",
+   "en_plain": "The Sender's VAT number (e.g. the provider transmitting the document) cannot be the same as the issuer's VAT number."
+  },
+  {
+   "space": "main",
+   "code": 237,
+   "message_el": "Η υποκείμενη αξία(εις) των φόρων δεν μπορεί να είναι μεγαλύτερη από τη συνολική καθαρή αξία του τιμολογίου",
+   "message_en": "Underlying Value(s) of taxes cannot be greater than the total net value of invoice",
+   "el_plain": "Η υποκείμενη αξία (η βάση υπολογισμού) ενός φόρου δεν μπορεί να είναι μεγαλύτερη από τη συνολική καθαρή αξία του τιμολογίου — ελέγξτε τα ποσά φόρων.",
+   "en_plain": "The underlying value (the calculation base) of a tax cannot be greater than the invoice's total net value — check your tax amounts."
+  },
+  {
+   "space": "main",
+   "code": 239,
+   "message_el": "Ο φόρος(οι) των φόρων δεν μπορεί να είναι μεγαλύτερος από τη συνολική καθαρή αξία του τιμολογίου",
+   "message_en": "Taxamount(s) of taxes cannot be greater than the total net value of invoice",
+   "el_plain": "Το ποσό κάποιου φόρου δεν μπορεί να είναι μεγαλύτερο από τη συνολική καθαρή αξία του τιμολογίου.",
+   "en_plain": "The amount of a tax cannot be greater than the invoice's total net value."
+  },
+  {
+   "space": "main",
+   "code": 240,
+   "message_el": "Ποσό Φόρου {Ποσό Φόρου} της Γραμμής Φόρου: Το {A/A} δεν μπορεί να είναι μεγαλύτερο από την αντίστοιχη υποκείμενη αξία",
+   "message_en": "Taxamount {Taxamount} of taxline: {A/A} cannot be greater than the corresponding underlying value",
+   "el_plain": "Το ποσό ενός συγκεκριμένου φόρου σε μία γραμμή φόρου δεν μπορεί να είναι μεγαλύτερο από την υποκείμενη αξία στην οποία υπολογίζεται.",
+   "en_plain": "The tax amount on a specific tax line cannot be greater than the corresponding underlying value it's calculated on."
+  },
+  {
+   "space": "main",
+   "code": 241,
+   "message_el": "Το {Πεδίο1} δεν μπορεί να είναι μεγαλύτερο από την αντίστοιχη καθαρή αξία γραμμής τιμολογίου (Γραμμή Τιμολογίου: {αριθμός γραμμής})",
+   "message_en": "{Field1} cannot be greater than the corresponding invoice line net value (invoice line: {linenumber})",
+   "el_plain": "Ένα ποσό (π.χ. αμοιβές, χαρτόσημο, κράτηση) σε μία γραμμή τιμολογίου δεν μπορεί να είναι μεγαλύτερο από την καθαρή αξία της ίδιας γραμμής. Αφορά πεδία όπως feesAmount, otherTaxesPercentAmount, stampDutyAmount, withheldAmount.",
+   "en_plain": "An amount (e.g. fees, stamp duty, withholding) on an invoice line cannot be greater than the net value of that same line. Applies to fields such as feesAmount, otherTaxesPercentAmount, stampDutyAmount, withheldAmount."
+  },
+  {
+   "space": "main",
+   "code": 242,
+   "message_el": "Η χώρα του {Πεδίο} για αυτόν τον τύπο τιμολογίου πρέπει να είναι η Ελλάδα [Πιθανές τιμές {Πεδίο}: {Εκδότης, Αντισυμβαλλόμενος}]",
+   "message_en": "{Field}'s country for this invoice type must be Greece [Possible {Field} values: {Issuer, Counterpart}]",
+   "el_plain": "Γι' αυτόν τον τύπο τιμολογίου, η χώρα του εκδότη ή του αντισυμβαλλόμενου (όποιον αναφέρει το μήνυμα) πρέπει να είναι η Ελλάδα — έχετε δηλώσει άλλη χώρα.",
+   "en_plain": "For this invoice type, the country of the issuer or the counterpart (whichever the message names) must be Greece — you've declared a different country."
+  },
+  {
+   "space": "main",
+   "code": 243,
+   "message_el": "Η χώρα του {Πεδίο} για αυτόν τον τύπο τιμολογίου πρέπει να είναι στην Ευρώπη αλλά όχι στην Ελλάδα [Πιθανές τιμές {Πεδίο}: {Εκδότης, Αντισυμβαλλόμενος}]",
+   "message_en": "{Field}'s country for this invoice type must be in Europe but not Greece [Possible {Field} values: {Issuer, Counterpart}]",
+   "el_plain": "Γι' αυτόν τον τύπο τιμολογίου, η χώρα του εκδότη ή του αντισυμβαλλόμενου πρέπει να είναι κράτος-μέλος της Ευρώπης εκτός Ελλάδας (ενδοκοινοτική συναλλαγή) — η χώρα που δηλώσατε δεν ταιριάζει.",
+   "en_plain": "For this invoice type, the country of the issuer or counterpart must be a European country other than Greece (intra-EU transaction) — the country you declared doesn't match."
+  },
+  {
+   "space": "main",
+   "code": 244,
+   "message_el": "Η χώρα του {Πεδίο} για αυτόν τον τύπο τιμολογίου δεν πρέπει να είναι στην ΕΕ [Πιθανές τιμές {Πεδίο}: {Εκδότης, Αντισυμβαλλόμενος}]",
+   "message_en": "{Field}'s country for this invoice type must not be in EU [Possible {Field} values: {Issuer, Counterpart}]",
+   "el_plain": "Γι' αυτόν τον τύπο τιμολογίου, η χώρα του εκδότη ή του αντισυμβαλλόμενου δεν πρέπει να είναι χώρα της ΕΕ (τρίτη χώρα) — η χώρα που δηλώσατε είναι εντός ΕΕ.",
+   "en_plain": "For this invoice type, the country of the issuer or counterpart must not be an EU country (third country) — the country you declared is within the EU."
+  },
+  {
+   "space": "main",
+   "code": 245,
+   "message_el": "Ο πάροχος δεν είναι εξουσιοδοτημένος να εκδίδει τιμολόγια για: {ΑΦΜ}",
+   "message_en": "Provider is not authorised to issue Invoices for: {vatNumber}",
+   "el_plain": "Ο πάροχος λογισμικού που στέλνει το παραστατικό δεν έχει εξουσιοδότηση να εκδίδει τιμολόγια για αυτόν τον ΑΦΜ — χρειάζεται να ενεργοποιηθεί η σχετική εξουσιοδότηση παρόχου στο myDATA.",
+   "en_plain": "The software provider sending this document is not authorized to issue invoices for this AFM — the relevant provider authorization needs to be activated in myDATA."
+  },
+  {
+   "space": "main",
+   "code": 246,
+   "message_el": "Το τιμολόγιο τύπου 1.5 πρέπει να έχει τουλάχιστον μία γραμμή με: Τύπος Στοιχείου = 1 και μία με: Τύπος Στοιχείου = 2",
+   "message_en": "Invoice of type 1.5 must have at least one line with detailtype = 1 and one with detail type=2",
+   "el_plain": "Τιμολόγιο τύπου 1.5 (εκκαθάριση πωλήσεων για λογαριασμό τρίτων) πρέπει να έχει τουλάχιστον μία γραμμή με Τύπο Στοιχείου 1 (η αξία πώλησης) και μία με Τύπο Στοιχείου 2 (η αμοιβή/προμήθεια) — λείπει η μία από τις δύο.",
+   "en_plain": "An invoice of type 1.5 (settlement of sales on behalf of third parties) must have at least one line with Detail Type = 1 (the sale value) and one with Detail Type = 2 (the fee/commission) — one of the two is missing."
+  },
+  {
+   "space": "main",
+   "code": 247,
+   "message_el": "Γραμμή τιμολογίου: {Αριθμός Γραμμής}. Το {Πεδίο} είναι απαγορευμένο. [Πιθανές τιμές {Πεδίο}: {Τύπος rec=1, Τύπος rec=4, Τύπος rec=5}]",
+   "message_en": "Invoice line: {lineNumber}. {Field} is forbidden. [Possible {Field} values: {recType=1, recType=4, recType=5}]",
+   "el_plain": "Σε συγκεκριμένη γραμμή, ένα πεδίο απαγορεύεται όταν ο Τύπος rec της γραμμής έχει τιμή 1, 4 ή 5 — αφαιρέστε το πεδίο που αναφέρει το μήνυμα.",
+   "en_plain": "On a specific line, a field is forbidden when the line's rec Type has the value 1, 4, or 5 — remove the field named in the message."
+  },
+  {
+   "space": "main",
+   "code": 248,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ακυρωθεί επειδή δεν δημοσιεύτηκε από τον ΑΦΜ {ΑΦΜ}",
+   "message_en": "Invoice with MARK {mark} cannot be cancelled because was not posted by VAT number {vat}",
+   "el_plain": "Προσπαθείτε να ακυρώσετε τιμολόγιο που δεν το έχει αναρτήσει ο δικός σας ΑΦΜ — μόνο όποιος δημοσίευσε το τιμολόγιο μπορεί να το ακυρώσει.",
+   "en_plain": "You're trying to cancel an invoice that wasn't posted by your own AFM — only whoever published the invoice can cancel it."
+  },
+  {
+   "space": "main",
+   "code": 249,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ακυρωθεί λόγω δημοσίευσης από τον πάροχο",
+   "message_en": "Invoice with MARK {mark} cannot be cancelled because of being posted by provider",
+   "el_plain": "Δεν μπορείτε να ακυρώσετε αυτό το τιμολόγιο επειδή το ανάρτησε πάροχος λογισμικού (όχι εσείς απευθείας) — η ακύρωση πρέπει να γίνει από τον ίδιο πάροχο.",
+   "en_plain": "You can't cancel this invoice because it was published by a software provider (not you directly) — the cancellation has to be done by that same provider."
+  },
+  {
+   "space": "main",
+   "code": 250,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ακυρωθεί επειδή δημοσιεύτηκε από την τιμολόγηση myDATA",
+   "message_en": "Invoice with MARK {mark} cannot be cancelled because of being posted by myDATA Invoicing",
+   "el_plain": "Δεν μπορείτε να ακυρώσετε αυτό το τιμολόγιο επειδή δημιουργήθηκε μέσω της εφαρμογής timologio.gov.gr της ΑΑΔΕ — η ακύρωση πρέπει να γίνει από εκεί, όχι από το ERP σας.",
+   "en_plain": "You can't cancel this invoice because it was created through AADE's timologio.gov.gr invoicing app — the cancellation has to be done there, not from your ERP."
+  },
+  {
+   "space": "main",
+   "code": 251,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ακυρωθεί επειδή έχει ήδη ακυρωθεί",
+   "message_en": "Invoice with MARK {mark} cannot be cancelled because of being already cancelled",
+   "el_plain": "Το τιμολόγιο έχει ήδη ακυρωθεί προηγουμένως — δεν μπορείτε να το ακυρώσετε δεύτερη φορά.",
+   "en_plain": "The invoice has already been cancelled previously — you cannot cancel it a second time."
+  },
+  {
+   "space": "main",
+   "code": 252,
+   "message_el": "Η εγγραφή με MARK {mark} δεν είναι έγκυρο τιμολόγιο",
+   "message_en": "Record with MARK {mark} is not a valid Invoice",
+   "el_plain": "Το MARK που δώσατε υπάρχει στο myDATA αλλά δεν αντιστοιχεί σε τιμολόγιο (π.χ. είναι δελτίο αποστολής ή άλλος τύπος παραστατικού) — ελέγξτε ότι χρησιμοποιείτε το σωστό MARK για τη μέθοδο που καλείτε.",
+   "en_plain": "The MARK you provided exists in myDATA but doesn't correspond to an invoice (e.g. it's a delivery note or another document type) — make sure you're using the correct MARK for the method you're calling."
+  },
+  {
+   "space": "main",
+   "code": 253,
+   "message_el": "Η Ημερομηνία Έκδοσης δεν είναι έγκυρη, πρέπει να είναι μεγαλύτερη ή ίση με {ημερομηνία} και μικρότερη ή ίση με την τρέχουσα ημερομηνία [Δεν αφορά τους παρόχους]",
+   "message_en": "IssueDate is invalid, it must be greater or equal than {date} and less or equal than current date [Δεν αφορά τους παρόχους]",
+   "el_plain": "Η Ημερομηνία Έκδοσης που δηλώσατε είναι εκτός επιτρεπτού εύρους — πρέπει να είναι μεταγενέστερη ή ίση από μια ελάχιστη ημερομηνία και να μην είναι μεταγενέστερη της σημερινής. Δεν αφορά παρόχους.",
+   "en_plain": "The Issue Date you declared is outside the allowed range — it must be on or after a minimum date and not later than today's date. Doesn't apply to providers."
+  },
+  {
+   "space": "main",
+   "code": 254,
+   "message_el": "Γραμμή Φόρου (Σύνολα Φόρου): {Αριθμός Γραμμής Φόρου}. Το {Πεδίο + Δεδομένα Πεδίου} απαγορεύεται",
+   "message_en": "TaxLine (TaxTotals): {taxlinenumber}. {field + fieldData} is forbidden",
+   "el_plain": "Σε γραμμή φόρου (σύνολα φόρου), ένα πεδίο με συγκεκριμένη τιμή απαγορεύεται — δείτε ποιο πεδίο/τιμή αναφέρει το μήνυμα.",
+   "en_plain": "On a tax line (tax totals), a field with a specific value is forbidden — see which field/value the message names."
+  },
+  {
+   "space": "main",
+   "code": 255,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ακυρωθεί επειδή είναι συνδεδεμένο με ενεργό τιμολόγιο με MARK {mark1}",
+   "message_en": "Invoice with MARK {mark} cannot be cancelled because it is connected with active invoice with MARK {mark1}",
+   "el_plain": "Δεν μπορείτε να ακυρώσετε αυτό το τιμολόγιο επειδή είναι συνδεδεμένο (π.χ. μέσω πιστωτικού) με άλλο ενεργό τιμολόγιο — πρέπει πρώτα να διαχειριστείτε το συνδεδεμένο παραστατικό.",
+   "en_plain": "You can't cancel this invoice because it's linked (e.g. via a credit note) to another active invoice with the MARK named in the message — you need to deal with the linked document first."
+  },
+  {
+   "space": "main",
+   "code": 256,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ταξινομηθεί επειδή έχει ήδη ακυρωθεί",
+   "message_en": "Invoice with MARK {mark} cannot be classified because of being already cancelled",
+   "el_plain": "Δεν μπορείτε να ταξινομήσετε (να στείλετε χαρακτηρισμό για) αυτό το τιμολόγιο επειδή έχει ήδη ακυρωθεί.",
+   "en_plain": "You can't classify (send a characterization for) this invoice because it has already been cancelled."
+  },
+  {
+   "space": "main",
+   "code": 257,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ακυρωθεί επειδή έχει αναρτηθεί από το Φορολογικό Μητρώο",
+   "message_en": "Invoice with MARK {mark} cannot be cancelled because of being posted by TaxRegister",
+   "el_plain": "Δεν μπορείτε να ακυρώσετε αυτό το τιμολόγιο επειδή έχει αναρτηθεί από το Φορολογικό Μητρώο (TaxRegister) — δεν ακυρώνεται από εσάς.",
+   "en_plain": "You can't cancel this invoice because it was posted by the Tax Register (TaxRegister) — it isn't cancelled by you."
+  },
+  {
+   "space": "main",
+   "code": 258,
+   "message_el": "Όλες οι σειρές τιμολογίων πρέπει να έχουν {Πεδίο} [Πιθανές τιμές {Πεδίο}: {Τύπος rec=3}]",
+   "message_en": "All invoice rows should have {Field} [Possible {Field} values: {recType=3}]",
+   "el_plain": "Όλες οι σειρές του τιμολογίου πρέπει να έχουν ένα συγκεκριμένο πεδίο (όταν ο Τύπος rec = 3) — κάποια σειρά το παραλείπει.",
+   "en_plain": "All invoice rows must have a specific field (when rec Type = 3) — some row is missing it."
+  },
+  {
+   "space": "main",
+   "code": 259,
+   "message_el": "Το τιμολόγιο δεν μπορεί να αναρτηθεί επειδή αντικαθιστά το τιμολόγιο με MARK {mark} που έχει το ίδιο UID και εξακολουθεί να συνδέεται με ενεργά τιμολόγια",
+   "message_en": "Invoice cannot be posted because it replaces invoice with MARK {mark} having same UID and is still connected with active invoices",
+   "el_plain": "Το τιμολόγιο δεν μπορεί να αναρτηθεί επειδή αντικαθιστά άλλο τιμολόγιο (με ίδιο UID) που εξακολουθεί να συνδέεται με ενεργά παραστατικά — πρέπει πρώτα να ξεμπλέξετε/ακυρώσετε τα συνδεδεμένα.",
+   "en_plain": "The invoice can't be posted because it replaces another invoice (with the MARK named in the message) that has the same UID and is still linked to active invoices — you need to first untangle/cancel the linked documents."
+  },
+  {
+   "space": "main",
+   "code": 260,
+   "message_el": "Η Ημερομηνία Έκδοσης δεν είναι έγκυρη, πρέπει να είναι μικρότερη ή ίση με την τρέχουσα ημερομηνία",
+   "message_en": "IssueDate is invalid, it must be less or equal than current date",
+   "el_plain": "Η Ημερομηνία Έκδοσης δεν μπορεί να είναι μεταγενέστερη από τη σημερινή ημερομηνία — ελέγξτε την ημερομηνία στο παραστατικό.",
+   "en_plain": "The Issue Date is invalid — it must not be later than today's date. Check the date on the document."
+  },
+  {
+   "space": "main",
+   "code": 261,
+   "message_el": "Κάθε σειρά τιμολογίου πρέπει να έχει μοναδικό αριθμό γραμμής",
+   "message_en": "Each Invoice row must have unique line number",
+   "el_plain": "Δύο ή περισσότερες γραμμές του τιμολογίου έχουν τον ίδιο αριθμό γραμμής — κάθε γραμμή πρέπει να έχει μοναδικό αριθμό.",
+   "en_plain": "Two or more invoice lines have the same line number — every line must have a unique number."
+  },
+  {
+   "space": "main",
+   "code": 262,
+   "message_el": "Το μήκος {Πεδίο} πρέπει να είναι μικρότερο ή ίσο από το {αριθμός}",
+   "message_en": "{field} length must be less or equal than {number}",
+   "el_plain": "Ένα πεδίο κειμένου ξεπερνά το μέγιστο επιτρεπτό μήκος χαρακτήρων — συντομέψτε την τιμή.",
+   "en_plain": "A text field exceeds the maximum allowed character length — shorten the value."
+  },
+  {
+   "space": "main",
+   "code": 263,
+   "message_el": "Το τιμολόγιο με Τύπο Τροποποίησης Τιμολογίου {Πεδίο} και Ημερομηνία Έκδοσης {Ημερομηνία Έκδοσης} δεν μπορεί να σταλεί νωρίτερα από {ημερομηνία} [Πιθανές τιμές {Πεδίο}: {Τύπος Τροποποίησης Τιμολογίου=1,2,3,4}]",
+   "message_en": "Invoice with invoiceVariationType {field} and IssueDate {issueDate} cannot be sent earlier than {date} [Possible {field} values: {invoiceVariationType=1,2,3,4}]",
+   "el_plain": "Πιστωτικό/τροποποιητικό τιμολόγιο (Τύπος Τροποποίησης 1, 2, 3 ή 4) δεν μπορεί να σταλεί πριν από μια συγκεκριμένη ημερομηνία σε σχέση με την Ημερομηνία Έκδοσής του — δείτε την ημερομηνία που αναφέρει το μήνυμα.",
+   "en_plain": "A credit/modification invoice (Invoice Variation Type 1, 2, 3, or 4) cannot be sent earlier than a specific date relative to its Issue Date — see the date named in the message."
+  },
+  {
+   "space": "main",
+   "code": 264,
+   "message_el": "Το τιμολόγιο με Τύπο Τροποποίησης Τιμολογίου {Πεδίο} δεν μπορεί να σταλεί για έτος Ημερομηνίας Έκδοσης νωρίτερα από το 2021 [Πιθανές τιμές {Πεδίο}: {Τύπος Τροποποίησης Τιμολογίου=1,2,3,4}]",
+   "message_en": "Invoice with invoiceVariationType {field} cannot be sent for issueDate's year earlier than 2021 [Possible {field} values: {invoiceVariationType=1,2,3,4}]",
+   "el_plain": "Πιστωτικό/τροποποιητικό τιμολόγιο δεν μπορεί να έχει Ημερομηνία Έκδοσης πριν το 2021.",
+   "en_plain": "A credit/modification invoice cannot have an Issue Date earlier than 2021."
+  },
+  {
+   "space": "main",
+   "code": 265,
+   "message_el": "Ο μέγιστος επιτρεπόμενος αριθμός τιμολογίων που περιέχονται σε ένα μήνυμα είναι 5000",
+   "message_en": "The maximum allowed number of invoices contained in one message is 5000",
+   "el_plain": "Σε ένα μήνυμα/αρχείο XML δεν μπορούν να σταλούν περισσότερα από 5.000 τιμολόγια μαζί — χωρίστε την αποστολή σε μικρότερες παρτίδες.",
+   "en_plain": "No more than 5,000 invoices can be sent together in a single message/XML file — split the submission into smaller batches."
+  },
+  {
+   "space": "main",
+   "code": 266,
+   "message_el": "Το {msg1} είναι απαγορευμένο {msg2} [Πιθανές τιμές {msg1}: {'Τιμολόγιο με πεδίο Τύπος Ειδικής Κατηγορίας Τιμολογίου με τιμή 4 (αφορολόγητο τιμολόγιο)'}] [Πιθανές τιμές {msg2}: {'για τιμολόγια που αποστέλλονται από το κανάλι παρόχου'}]",
+   "message_en": "{msg1} is forbidden {msg2} [Possible {msg1} values: {'Invoice with SpecialInvoiceCategoryType field with value 4 (taxfree invoice)'}] [Possible {msg2} values: {'for invoices sent by provider channel'}]",
+   "el_plain": "Τιμολόγιο με Τύπο Ειδικής Κατηγορίας = 4 (αφορολόγητο τιμολόγιο) δεν επιτρέπεται να σταλεί από κανάλι παρόχου λογισμικού — μόνο απευθείας από ERP ή την εφαρμογή timologio.",
+   "en_plain": "An invoice with Special Invoice Category Type = 4 (tax-free invoice) is not allowed to be sent through a software provider channel — only directly from an ERP or the timologio app."
+  },
+  {
+   "space": "main",
+   "code": 267,
+   "message_el": "Το {msg1} επιτρέπεται {msg2} [Πιθανές τιμές {msg1}: {'Τιμολόγιο με πεδίο Τύπος Ειδικής Κατηγορίας Τιμολογίου με τιμή 4 (αφορολόγητο τιμολόγιο)'}] [Πιθανές τιμές {msg2}: {'μόνο για τιμολόγια που αποστέλλονται από κανάλι erp ή timologio'}]",
+   "message_en": "{msg1} is allowed {msg2} [Possible {msg1} values: {'Invoice with SpecialInvoiceCategoryType field with value 4 (taxfree invoice)'}] [Possible {msg2} values: {'only for invoices sent by erp or timologio channel'}]",
+   "el_plain": "Τιμολόγιο με Τύπο Ειδικής Κατηγορίας = 4 (αφορολόγητο τιμολόγιο) επιτρέπεται ΜΟΝΟ όταν στέλνεται απευθείας από ERP ή την εφαρμογή timologio — όχι μέσω καναλιού παρόχου.",
+   "en_plain": "An invoice with Special Invoice Category Type = 4 (tax-free invoice) is ONLY allowed when sent directly from an ERP or the timologio app — not via a provider channel."
+  },
+  {
+   "space": "main",
+   "code": 268,
+   "message_el": "Στην περίπτωση του Τιμολογίου Καυσίμων, τουλάχιστον μία γραμμή πρέπει να έχει Κωδικό Καυσίμων διαφορετικό από το 999",
+   "message_en": "In case of fuelInvoice, at least one line must have fuelCode different from 999",
+   "el_plain": "Σε Τιμολόγιο Καυσίμων, πρέπει τουλάχιστον μία γραμμή να έχει πραγματικό Κωδικό Καυσίμου (διαφορετικό από 999, που είναι ο 'γενικός' κωδικός). Συμπληρώστε σωστό κωδικό καυσίμου σε μία τουλάχιστον γραμμή.",
+   "en_plain": "On a Fuel Invoice, at least one line must have a real Fuel Code (other than 999, which is the 'general' code). Enter a proper fuel code on at least one line."
+  },
+  {
+   "space": "main",
+   "code": 269,
+   "message_el": "Στην περίπτωση του Τιμολογίου Καυσίμων, η καθαρή αξία της γραμμής τιμολογίου με τον Κωδικό Καυσίμων 999 πρέπει να είναι μικρότερη ή ίση από το άθροισμα των καθαρών αξιών των άλλων γραμμών τιμολογίων",
+   "message_en": "In case of fuelInvoice, the net value of the invoice line with fuelCode 999 must be less or equal than sum of net values of the other invoice lines",
+   "el_plain": "Σε Τιμολόγιο Καυσίμων, η αξία της γραμμής με Κωδικό Καυσίμου 999 (γενική/συγκεντρωτική γραμμή) δεν μπορεί να ξεπερνά το άθροισμα των άλλων γραμμών καυσίμων.",
+   "en_plain": "On a Fuel Invoice, the value of the line with Fuel Code 999 (the general/summary line) cannot exceed the sum of the other fuel lines."
+  },
+  {
+   "space": "main",
+   "code": 270,
+   "message_el": "Στην περίπτωση του Τιμολογίου Καυσίμων, μόνο μία γραμμή μπορεί να έχει Κωδικό Καυσίμων ίσο με 999",
+   "message_en": "In case of fuelInvoice, only one line can have fuelCode equal with 999",
+   "el_plain": "Σε Τιμολόγιο Καυσίμων, μόνο μία γραμμή επιτρέπεται να έχει Κωδικό Καυσίμου 999.",
+   "en_plain": "On a Fuel Invoice, only one line may have Fuel Code 999."
+  },
+  {
+   "space": "main",
+   "code": 271,
+   "message_el": "Αριθμός γραμμής τιμολογίου: {αριθμός γραμμής}. Το πεδίο Κατηγορία Απαλλαγής ΦΠΑ χρησιμοποιείται μόνο στην περίπτωση Κατηγορία ΦΠΑ = 7",
+   "message_en": "Invoice Line Number: {linenumber}. VatExemptionCategory field is used only in case of vatCategory = 7",
+   "el_plain": "Το πεδίο Κατηγορία Απαλλαγής ΦΠΑ χρησιμοποιείται μόνο όταν η Κατηγορία ΦΠΑ είναι 7 (απαλλαγή) — το έχετε βάλει σε γραμμή με άλλη κατηγορία ΦΠΑ.",
+   "en_plain": "The VAT Exemption Category field is used only when the VAT Category is 7 (exempt) — you've entered it on a line with a different VAT category."
+  },
+  {
+   "space": "main",
+   "code": 272,
+   "message_el": "Το {Πεδίο} είναι υποχρεωτικό + {Περισσότερες Πληροφορίες} [{Περισσότερες Πληροφορίες} μπορεί να είναι κενό]",
+   "message_en": "{field} is mandatory + {moreInfo} [{moreInfo} μπορεί να είναι null]",
+   "el_plain": "Ένα πεδίο είναι υποχρεωτικό — οι ακριβείς λεπτομέρειες (moreInfo) εξαρτώνται από την περίπτωση και μπορεί να είναι κενές στο ίδιο το μήνυμα. Δείτε το πραγματικό μήνυμα σφάλματος για το όνομα του πεδίου.",
+   "en_plain": "A field is mandatory — the exact detail (moreInfo) depends on the specific case and may be blank in the message itself. Check the actual error message for the field name."
+  },
+  {
+   "space": "main",
+   "code": 273,
+   "message_el": "Το {Πεδίο} δεν επιτρέπεται + {Περισσότερες Πληροφορίες} [{περισσότερες πληροφορίες} μπορεί να είναι κενό]",
+   "message_en": "{field} is not allowed + {moreInfo} [{moreInfo} μπορεί να είναι null]",
+   "el_plain": "Ένα πεδίο δεν επιτρέπεται — οι ακριβείς λεπτομέρειες (moreInfo) εξαρτώνται από την περίπτωση. Δείτε το πραγματικό μήνυμα σφάλματος για το όνομα του πεδίου.",
+   "en_plain": "A field is not allowed — the exact detail (moreInfo) depends on the specific case. Check the actual error message for the field name."
+  },
+  {
+   "space": "main",
+   "code": 274,
+   "message_el": "Το {Πεδίο} είναι υποχρεωτικό για αυτόν τον τύπο τιμολογίου + {Περισσότερες Πληροφορίες} [{περισσότερες πληροφορίες} μπορεί να είναι κενό]",
+   "message_en": "{field} are mandatory for this invoicetype + {moreInfo} [{moreInfo} μπορεί να είναι null]",
+   "el_plain": "Ένα πεδίο είναι υποχρεωτικό γι' αυτόν τον τύπο τιμολογίου ειδικά — δείτε το πραγματικό μήνυμα σφάλματος για λεπτομέρειες.",
+   "en_plain": "A field is mandatory specifically for this invoice type — see the actual error message for details."
+  },
+  {
+   "space": "main",
+   "code": 275,
+   "message_el": "Το μήνυμα δεν μπορεί να περιέχει τιμολόγια και τιμολόγια/δελτία αποστολής με το ίδιο uid",
+   "message_en": "The message cannot contain invoices and invoices/consignment notes with the same uid",
+   "el_plain": "Δεν μπορείτε να στείλετε στο ίδιο μήνυμα τιμολόγια ΚΑΙ τιμολόγια/δελτία αποστολής που έχουν το ίδιο UID — κάθε UID πρέπει να αντιστοιχεί σε ένα μόνο παραστατικό ανά μήνυμα.",
+   "en_plain": "You cannot send invoices AND invoices/delivery notes with the same UID in the same message — every UID must correspond to a single document per message."
+  },
+  {
+   "space": "main",
+   "code": 276,
+   "message_el": "Το μήκος του {Πεδίο} πρέπει να είναι ίσο με τον {αριθμός}",
+   "message_en": "{field} length must be equal with {number}",
+   "el_plain": "Το μήκος ενός πεδίου πρέπει να είναι ακριβώς ίσο με συγκεκριμένο αριθμό χαρακτήρων (όχι λιγότερο, όχι περισσότερο).",
+   "en_plain": "A field's length must be exactly equal to a specific number of characters (no shorter, no longer)."
+  },
+  {
+   "space": "main",
+   "code": 277,
+   "message_el": "Το μήνυμα δεν μπορεί να περιέχει τιμολόγια τύπου: {Τύπος Τιμολογίου} με το ίδιο uid",
+   "message_en": "The message cannot contain invoices of type: {invoiceType} with the same uid",
+   "el_plain": "Δεν μπορείτε να στείλετε στο ίδιο μήνυμα δύο τιμολόγια του ίδιου τύπου με το ίδιο UID.",
+   "en_plain": "You cannot send two invoices of the same type with the same UID in the same message."
+  },
+  {
+   "space": "main",
+   "code": 278,
+   "message_el": "Η Ημερομηνία Έκδοσης δεν είναι έγκυρη, πρέπει να είναι μεγαλύτερη ή ίση με την τρέχουσα ημερομηνία",
+   "message_en": "IssueDate is invalid, it must be greater or equal with current date",
+   "el_plain": "Η Ημερομηνία Έκδοσης πρέπει να είναι ίση ή μεταγενέστερη της σημερινής ημερομηνίας γι' αυτή την περίπτωση (αντίθετο από τον συνήθη κανόνα — εδώ απαιτείται μελλοντική/σημερινή ημερομηνία, όχι παρελθοντική).",
+   "en_plain": "The Issue Date must be equal to or later than today's date for this case (the opposite of the usual rule — here a future/current date is required, not a past one)."
+  },
+  {
+   "space": "main",
+   "code": 279,
+   "message_el": "Το τιμολόγιο με MARK {mark} δεν μπορεί να ακυρωθεί + {Περισσότερες Πληροφορίες} [{περισσότερες πληροφορίες} μπορεί να είναι κενό]",
+   "message_en": "Invoice with MARK {mark} cannot be cancelled + {moreInfo} [{moreInfo} μπορεί να είναι null]",
+   "el_plain": "Το τιμολόγιο δεν μπορεί να ακυρωθεί για κάποιο λόγο που εξαρτάται από την περίπτωση (moreInfo) — δείτε το πραγματικό μήνυμα σφάλματος για λεπτομέρειες.",
+   "en_plain": "The invoice cannot be cancelled for a reason that depends on the specific case (moreInfo) — check the actual error message for details."
+  },
+  {
+   "space": "main",
+   "code": 280,
+   "message_el": "Η Ημερομηνία Αποστολής δεν είναι έγκυρη, πρέπει να είναι μεγαλύτερη ή ίση με την τρέχουσα ημερομηνία",
+   "message_en": "DispatchDate is invalid, it must be greater or equal with current date",
+   "el_plain": "Η Ημερομηνία Αποστολής (για δελτία αποστολής) πρέπει να είναι ίση ή μεταγενέστερη της σημερινής ημερομηνίας.",
+   "en_plain": "The Dispatch Date (for delivery notes) must be equal to or later than today's date."
+  },
+  {
+   "space": "main",
+   "code": 281,
+   "message_el": "Τιμολόγιο τύπου 8.6 με totalCancelDeliveryOrders = αληθής, πρέπει να έχει μόνο μία σειρά. Η καθαρή αξία και το ποσό του ΦΠΑ αυτής της σειράς πρέπει να είναι ίσα με 0 και η κατηγορία του ΦΠΑ πρέπει να έχει τιμή 8",
+   "message_en": "Invoice of type 8.6 with totalCancelDeliveryOrders = true, must have only one row. The net value and vat amount of this row must be equal with 0 and its vat category must have value 8",
+   "el_plain": "Τιμολόγιο τύπου 8.6 (Δελτίο Παραγγελίας Εστίασης) με ένδειξη ακύρωσης παραγγελιών (totalCancelDeliveryOrders=true) πρέπει να έχει ΜΟΝΟ μία γραμμή, με καθαρή αξία 0, ΦΠΑ 0 και κατηγορία ΦΠΑ 8 (χωρίς ΦΠΑ) — οποιαδήποτε άλλη μορφή απορρίπτεται.",
+   "en_plain": "An invoice of type 8.6 (restaurant order slip) with totalCancelDeliveryOrders = true must have ONLY one row, with a net value of 0, VAT of 0, and VAT category 8 (no VAT) — any other format is rejected."
+  },
+  {
+   "space": "main",
+   "code": 282,
+   "message_el": "Το {msg1} πρέπει να έχει τιμή μεγαλύτερη ή ίση του μηδενός για αυτόν τον τύπο του παραστατικού [Πιθανές {msg1} τιμές: {'Η καθαρή αξία κάθε γραμμής, με recType = 6,'}]",
+   "message_en": "{msg1} must have value greater or equal than 0 for this invoice type [Possible {msg1} values: {'NetValue per line, which have recType = 6,'}]",
+   "el_plain": "Σε αυτόν τον τύπο παραστατικού, η καθαρή αξία γραμμών με Τύπο rec = 6 πρέπει να είναι μεγαλύτερη ή ίση του μηδενός — δεν επιτρέπονται αρνητικές τιμές εκεί.",
+   "en_plain": "For this document type, the net value of lines with rec Type = 6 must be greater than or equal to zero — negative values aren't allowed there."
+  },
+  {
+   "space": "main",
+   "code": 283,
+   "message_el": "Το παραστατικό με ΜΑΡΚ {mark} είναι {invoicetype value}. Με την CancelDeliveryNote μέθοδο μόνο 9.3 παραστατικά μπορούν να ακυρωθούν",
+   "message_en": "Invoice with MARK {mark} is {invoiceType Value} invoice type. With CancelDeliveryNote method only 9.3 invoice type can be cancelled.",
+   "el_plain": "Το παραστατικό που προσπαθείτε να ακυρώσετε με τη μέθοδο CancelDeliveryNote δεν είναι τύπου 9.3 (Δελτίο Αποστολής) — αυτή η μέθοδος ακυρώνει ΜΟΝΟ δελτία αποστολής τύπου 9.3, όχι άλλους τύπους παραστατικών.",
+   "en_plain": "The document you're trying to cancel with the CancelDeliveryNote method isn't type 9.3 (Delivery Note) — this method ONLY cancels delivery notes of type 9.3, no other document types."
+  },
+  {
+   "space": "main",
+   "code": 284,
+   "message_el": "Περάστε το ΑΦΜ οντότητας στις παραμέτρους σώμα του http αιτήματος",
+   "message_en": "Please pass entityVatNumber in the request parameters",
+   "el_plain": "Λείπει το ΑΦΜ της οντότητας (entityVatNumber) από το αίτημα — απαιτείται στο σώμα/παραμέτρους του http αιτήματος.",
+   "en_plain": "The entityVatNumber (AFM of the entity) is missing from the request — it's required in the request body/parameters."
+  },
+  {
+   "space": "main",
+   "code": 285,
+   "message_el": "Ο πάροχος με {ΑΦΜ Παρόχου} δεν είναι εξουσιοδοτημένος να εκτελεί αυτή τη μέθοδο για: {ΑΦΜ Οντότητας}",
+   "message_en": "Provider with VAT number {vatNumber} is not authorised to execute this method for: {entityVatNumber}",
+   "el_plain": "Ο πάροχος λογισμικού δεν έχει εξουσιοδότηση να εκτελέσει αυτή τη μέθοδο για τον συγκεκριμένο ΑΦΜ οντότητας — χρειάζεται ενεργή εξουσιοδότηση παρόχου στο myDATA.",
+   "en_plain": "The software provider doesn't have authorization to execute this method for the given entity AFM — an active provider authorization is needed in myDATA."
+  },
+  {
+   "space": "main",
+   "code": 286,
+   "message_el": "Ο εκδότης πρέπει να είναι ίδιος με τον λήπτη",
+   "message_en": "Issuer must be same with counterpart",
+   "el_plain": "Σε αυτή την περίπτωση ο εκδότης πρέπει να είναι το ίδιο πρόσωπο με τον λήπτη (π.χ. σε ορισμένες αυτοτιμολογήσεις/ίδια χρήση) — έχετε δηλώσει διαφορετικό αντισυμβαλλόμενο.",
+   "en_plain": "In this case, the issuer must be the same person as the recipient (e.g. in certain self-billing/own-use scenarios) — you've declared a different counterpart."
+  },
+  {
+   "space": "main",
+   "code": 287,
+   "message_el": "Η χώρα του {Πεδίο} για αυτόν τον τύπο τιμολογίου δεν πρέπει να είναι η Ελλάδα [Πιθανές τιμές {Πεδίο}: {Εκδότης, Αντισυμβαλλόμενος}]",
+   "message_en": "{Field}'s country for this invoice type must not be Greece [Possible {Field} values: {Issuer, Counterpart}]",
+   "el_plain": "Γι' αυτόν τον τύπο τιμολογίου, η χώρα του εκδότη ή του αντισυμβαλλόμενου δεν πρέπει να είναι η Ελλάδα — έχετε δηλώσει Ελλάδα όπου απαιτείται άλλη χώρα.",
+   "en_plain": "For this invoice type, the country of the issuer or counterpart (whichever the message names) must not be Greece — you've declared Greece where another country is required."
+  },
+  {
+   "space": "main",
+   "code": 288,
+   "message_el": "Η υποβολή τιμολογίου επιτρέπεται εντός δύο ημερών από την ημερομηνία έκδοσης όταν το TransmissionFlag = 4",
+   "message_en": "Invoice submission is allowed within two days from the issue date when TransmissionFlag = 4",
+   "el_plain": "Η υποβολή αυτού του τιμολογίου επιτρέπεται μόνο εντός δύο ημερών από την Ημερομηνία Έκδοσης, όταν η Ένδειξη Διαβίβασης (TransmissionFlag) έχει τιμή 4 — έχει περάσει η προθεσμία.",
+   "en_plain": "Submission of this invoice is only allowed within two days of the Issue Date when TransmissionFlag = 4 — the deadline has passed."
+  },
+  {
+   "space": "main",
+   "code": 289,
+   "message_el": "Το ΑΦΜ του {Πεδίο} πρέπει να είναι 000000000 [Πιθανές τιμές {Πεδίο}: {Εκδότης, Αντισυμβαλλόμενος}]",
+   "message_en": "{Field} VAT number must be 000000000 [Possible {Field} values: {Issuer's, Counterpart's}]",
+   "el_plain": "Το ΑΦΜ του εκδότη ή του αντισυμβαλλόμενου (όποιον αναφέρει το μήνυμα) πρέπει να είναι το γενικό 000000000 σε αυτήν την περίπτωση (π.χ. ιδιώτης/άγνωστος αντισυμβαλλόμενος) — έχετε βάλει πραγματικό ΑΦΜ όπου δεν επιτρέπεται.",
+   "en_plain": "The VAT number of the issuer or counterpart (whichever the message names) must be the generic 000000000 in this case (e.g. a private individual/unknown counterpart) — you've entered a real AFM where it isn't allowed."
+  },
+  {
+   "space": "main",
+   "code": 301,
+   "message_el": "Τα τιμολόγια με MARK {mark} δεν βρέθηκαν",
+   "message_en": "Invoices with ΜΑΡΚ {mark} requested not found",
+   "el_plain": "Ψάξατε να βρείτε τιμολόγια με συγκεκριμένο MARK για να τα ταξινομήσετε/χαρακτηρίσετε, αλλά δεν βρέθηκαν — ελέγξτε το MARK.",
+   "en_plain": "You searched for invoices with a specific MARK in order to classify/characterize them, but none were found — check the MARK."
+  },
+  {
+   "space": "main",
+   "code": 302,
+   "message_el": "Διπλότυπος αριθμός γραμμής ταξινόμησης {Αριθμός Γραμμής}",
+   "message_en": "Duplicate classification line number {lineNumber}",
+   "el_plain": "Έχετε δύο γραμμές ταξινόμησης με τον ίδιο αριθμό γραμμής — κάθε γραμμή ταξινόμησης πρέπει να έχει μοναδικό αριθμό.",
+   "en_plain": "You have two classification lines with the same line number — every classification line must have a unique number."
+  },
+  {
+   "space": "main",
+   "code": 303,
+   "message_el": "Ο αριθμός γραμμής {Αριθμός Γραμμής} δεν βρέθηκε στο τιμολόγιο με MARK {mark}",
+   "message_en": "Line number {lineNumber} not found in invoice with MARK {mark}",
+   "el_plain": "Ο αριθμός γραμμής που δηλώνετε στην ταξινόμηση δεν υπάρχει στο αρχικό τιμολόγιο με αυτό το MARK — ελέγξτε αν αναφέρεστε στη σωστή γραμμή/τιμολόγιο.",
+   "en_plain": "The line number you're declaring in the classification doesn't exist on the original invoice with that MARK — check that you're referring to the correct line/invoice."
+  },
+  {
+   "space": "main",
+   "code": 304,
+   "message_el": "Όλες οι σειρές τιμολογίων ή καμία θα πρέπει να περιλαμβάνουν ταξινομήσεις",
+   "message_en": "All invoice rows or none should have classifications included",
+   "el_plain": "Είτε ΟΛΕΣ οι γραμμές του τιμολογίου πρέπει να έχουν ταξινόμηση (χαρακτηρισμό) είτε ΚΑΜΙΑ — δεν επιτρέπεται να έχουν χαρακτηρισμό μόνο μερικές γραμμές.",
+   "en_plain": "Either ALL the invoice rows must have a classification (characterization) or NONE of them — you can't have a characterization on only some of the lines."
+  },
+  {
+   "space": "main",
+   "code": 305,
+   "message_el": "Γραμμή τιμολογίου: {Αριθμός Γραμμής}. Διπλότυπος τύπος ταξινόμησης {Τύπος Ταξινόμησης} και κατηγορία {Κατηγορία Ταξινόμησης}",
+   "message_en": "Invoice line: {lineNumber}. Duplicate classification type {classificationType} and category {classificationCategory}",
+   "el_plain": "Σε μία γραμμή τιμολογίου έχετε στείλει δύο φορές τον ίδιο συνδυασμό τύπου και κατηγορίας ταξινόμησης — αφαιρέστε το διπλό.",
+   "en_plain": "On one invoice line, you've sent the same combination of classification type and category twice — remove the duplicate."
+  },
+  {
+   "space": "main",
+   "code": 306,
+   "message_el": "Γραμμή τιμολογίου: {Αριθμός Γραμμής}. Το άθροισμα των ταξινομήσεων δεν είναι ίσο με την καθαρή αξία της γραμμής",
+   "message_en": "Invoice line: {lineNumber}. Sum of classifications are not equal to line's net value",
+   "el_plain": "Σε μία γραμμή τιμολογίου, το άθροισμα των ποσών ταξινόμησης δεν ισούται με την καθαρή αξία της γραμμής — ελέγξτε τα ποσά χαρακτηρισμού.",
+   "en_plain": "On one invoice line, the sum of the classification amounts doesn't equal the net value of the line — check the characterization amounts."
+  },
+  {
+   "space": "main",
+   "code": 307,
+   "message_el": "Ο τύπος ταξινόμησης {Τύπος Ταξινόμησης} απαγορεύεται για την κατηγορία ταξινόμησης {Κατηγορία Ταξινόμησης}",
+   "message_en": "Classification type {classificationType} is forbidden for Classification category {classificationCategory}",
+   "el_plain": "Ο τύπος ταξινόμησης που δηλώσατε δεν επιτρέπεται μαζί με την κατηγορία ταξινόμησης που δηλώσατε — δείτε τους έγκυρους συνδυασμούς τύπου/κατηγορίας Ε3.",
+   "en_plain": "The classification type you declared isn't allowed together with the classification category you declared — see the valid type/category combinations for E3."
+  },
+  {
+   "space": "main",
+   "code": 308,
+   "message_el": "Η κατηγορία ταξινόμησης {Κατηγορία Ταξινόμησης} απαγορεύεται για τον τύπο τιμολογίου {Τύπος Ταξινόμησης}",
+   "message_en": "Classification category {classificationCategory} is forbidden for Invoice type {classificationType}",
+   "el_plain": "Η κατηγορία ταξινόμησης που δηλώσατε δεν επιτρέπεται γι' αυτόν τον τύπο τιμολογίου.",
+   "en_plain": "The classification category you declared isn't allowed for this invoice type."
+  },
+  {
+   "space": "main",
+   "code": 309,
+   "message_el": "Ταξινομήσεις {Τρόπος Ταξινόμησης} απαγορεύονται για τιμολόγιο με σήμα {mark} για λογαριασμό του ΑΦΜ {ΑΦΜ} για σειρά τιμολογίου με τύπο στοιχείου {Τύπος Στοιχείου}",
+   "message_en": "{ClassificationMode} classifications are forbidden for invoice with mark {mark} on behalf of vat number {vatNumber} for invoice row with detail type {detailType}",
+   "el_plain": "Η ταξινόμηση (έσοδα ή έξοδα, ανάλογα τι αναφέρει το μήνυμα) απαγορεύεται για αυτό το συγκεκριμένο τιμολόγιο/ΑΦΜ/τύπο γραμμής — ειδική περίπτωση, δείτε τις λεπτομέρειες του μηνύματος.",
+   "en_plain": "Classification (income or expenses, depending on what the message names) is forbidden for this specific invoice/AFM/line type combination — a special case, see the message details."
+  },
+  {
+   "space": "main",
+   "code": 310,
+   "message_el": "Όλες οι ταξινομήσεις τιμολογίων ή καμία θα πρέπει να έχουν τιμή κατηγορίας {Κατηγορία Ταξινόμησης}",
+   "message_en": "All classifications of invoice or none should have category value {classificationCategory}",
+   "el_plain": "Είτε ΟΛΕΣ οι ταξινομήσεις του τιμολογίου πρέπει να έχουν συγκεκριμένη τιμή κατηγορίας είτε ΚΑΜΙΑ.",
+   "en_plain": "Either ALL the invoice's classifications must have a specific category value, or NONE of them."
+  },
+  {
+   "space": "main",
+   "code": 311,
+   "message_el": "Ταξινόμηση με τύπο {Τύπος Ταξινόμησης} και κατηγορία \"{Κατηγορία Ταξινόμησης}\" δεν βρέθηκε στην περίληψη τιμολογίων",
+   "message_en": "Classification with type {classificationType} and category \"{classificationCategory}\" not found in invoice summary",
+   "el_plain": "Αναφέρετε χαρακτηρισμό (ταξινόμηση) με τύπο και κατηγορία που δεν βρίσκεται καθόλου στην περίληψη του τιμολογίου — ελέγξτε ότι ο χαρακτηρισμός υπάρχει στο σωστό σημείο.",
+   "en_plain": "You're referencing a classification (characterization) with a type and category that doesn't appear at all in the invoice summary — check that the characterization is in the right place."
+  },
+  {
+   "space": "main",
+   "code": 312,
+   "message_el": "Άθροισμα ταξινομήσεων με τύπο {Τύπος Ταξινόμησης} και κατηγορία {Κατηγορία Ταξινόμησης} που δεν ταιριάζει με το σχετικό σύνολο στην περίληψη τιμολογίων",
+   "message_en": "Sum of classifications with type {classificationType} and category {classificationCategory} not matching with related total in invoice summary",
+   "el_plain": "Το άθροισμα μιας κατηγορίας ταξινόμησης δεν ταιριάζει με το αντίστοιχο σύνολο που δηλώνεται στην περίληψη του τιμολογίου.",
+   "en_plain": "The total for a classification category doesn't match the corresponding total declared in the invoice summary."
+  },
+  {
+   "space": "main",
+   "code": 313,
+   "message_el": "Ο τύπος ταξινόμησης {Τύπος Ταξινόμησης} απαγορεύεται για την κατηγορία ταξινόμησης {Κατηγορία Ταξινόμησης} σε συνδυασμό με τον τύπο τιμολογίου {Τύπος Τιμολογίου}",
+   "message_en": "Classification type {classificationType} is forbidden for Classification category {classificationCategory} combined with invoice type {invoiceType}",
+   "el_plain": "Ο συνδυασμός τύπου και κατηγορίας ταξινόμησης που δηλώσατε δεν επιτρέπεται μαζί με αυτόν τον τύπο τιμολογίου.",
+   "en_plain": "The combination of classification type and category you declared isn't allowed together with this invoice type."
+  },
+  {
+   "space": "main",
+   "code": 314,
+   "message_el": "Όλα τα τιμολόγια πρέπει να περιέχουν είτε την ενότητα ταξινομήσεων εσόδων ή εξόδων, όχι και τις δύο ή καμία",
+   "message_en": "All invoices should contain either income or expenses classifications section, not both or none",
+   "el_plain": "Κάθε τιμολόγιο πρέπει να έχει είτε ενότητα ταξινομήσεων εσόδων είτε εξόδων — όχι και τις δύο μαζί, ούτε καμία από τις δύο.",
+   "en_plain": "Every invoice must have either an income classifications section or an expenses classifications section — not both together, and not neither."
+  },
+  {
+   "space": "main",
+   "code": 315,
+   "message_el": "Οι χαρακτηρισμοί (ταξινομήσεις) ΦΠΑ δεν έχουν κατηγορία",
+   "message_en": "VAT classifications have no category",
+   "el_plain": "Οι χαρακτηρισμοί ΦΠΑ που στείλατε δεν έχουν κατηγορία — λείπει η κατηγορία ΦΠΑ στον χαρακτηρισμό.",
+   "en_plain": "The VAT classifications you sent don't have a category — the VAT category is missing from the classification."
+  },
+  {
+   "space": "main",
+   "code": 316,
+   "message_el": "Δεν επιτρέπονται χαρακτηρισμοί (ταξινομήσεις) ΦΠΑ σε περίπτωση απαλλαγής από τον ΦΠΑ",
+   "message_en": "VAT classifications are not allowed in case of VAT exemption",
+   "el_plain": "Σε περίπτωση απαλλαγής από ΦΠΑ δεν επιτρέπεται να στείλετε χαρακτηρισμούς ΦΠΑ — αφαιρέστε τους.",
+   "en_plain": "VAT classifications are not allowed in cases of VAT exemption — remove them."
+  },
+  {
+   "space": "main",
+   "code": 317,
+   "message_el": "Στοιχεία τιμολογίου {Αριθμός Γραμμής}: Η ταξινόμηση ΦΠΑ πρέπει να είναι τύπου 366 σε περίπτωση Κατηγορία Απαλλαγής ΦΠΑ = 16",
+   "message_en": "Invoice detail {lineNumber}: VAT classification must be of type 366 in case vatExemptionCategory = 16",
+   "el_plain": "Όταν η Κατηγορία Απαλλαγής ΦΠΑ είναι 16, ο χαρακτηρισμός ΦΠΑ της συγκεκριμένης γραμμής πρέπει να είναι τύπου 366 — βάλτε τον σωστό τύπο.",
+   "en_plain": "When the VAT Exemption Category is 16, the VAT classification on that specific line must be of type 366 — enter the correct type."
+  },
+  {
+   "space": "main",
+   "code": 318,
+   "message_el": "Το στοιχείο {Πεδίο} πρέπει να έχει την ίδια τιμή με το συσχετισμένο",
+   "message_en": "Element {Field} must have same value with correlated's one",
+   "el_plain": "Ένα πεδίο πρέπει να έχει την ίδια τιμή με το αντίστοιχο πεδίο στο συνδεδεμένο/συσχετισμένο παραστατικό — υπάρχει ασυμφωνία ανάμεσά τους.",
+   "en_plain": "A field must have the same value as the corresponding field on the correlated/linked document — there's a mismatch between them."
+  },
+  {
+   "space": "main",
+   "code": 319,
+   "message_el": "Η καθαρή αξία του συσχετισμένου τιμολογίου έχει ήδη υπερβεί το άθροισμα των καθαρών αξιών των τιμολογίων που σχετίζονται με αυτό",
+   "message_en": "Net value of correlated invoice already exceeded by sum of net values of invoices correlated to it",
+   "el_plain": "Η καθαρή αξία του αρχικού τιμολογίου έχει ξεπεραστεί από το άθροισμα όλων των τιμολογίων (π.χ. πιστωτικών) που συνδέονται με αυτό — δεν μπορείτε να εκδώσετε άλλο συνδεδεμένο παραστατικό που να το ξεπερνά.",
+   "en_plain": "The net value of the original invoice has already been exceeded by the sum of the invoices (e.g. credit notes) linked to it — you cannot issue another linked document that goes over that."
+  },
+  {
+   "space": "main",
+   "code": 320,
+   "message_el": "Μη έγκυρος τύπος συσχετισμένου τιμολογίου",
+   "message_en": "Invalid correlated invoice type",
+   "el_plain": "Ο τύπος του συσχετισμένου (π.χ. αρχικού) τιμολογίου που δηλώνετε δεν είναι έγκυρος γι' αυτή τη σύνδεση.",
+   "en_plain": "The type of the correlated invoice (e.g. the original) you're declaring isn't valid for this link."
+  },
+  {
+   "space": "main",
+   "code": 321,
+   "message_el": "Δεν επιτρέπονται ταξινομήσεις μόνο στην περίληψη τιμολογίων",
+   "message_en": "Classifications are not allowed only in the invoice summary",
+   "el_plain": "Δεν επιτρέπεται να υπάρχουν ταξινομήσεις ΜΟΝΟ στην περίληψη του τιμολογίου χωρίς ταξινομήσεις ανά γραμμή.",
+   "en_plain": "Classifications are not allowed to exist ONLY in the invoice summary, with no line-level classifications."
+  },
+  {
+   "space": "main",
+   "code": 322,
+   "message_el": "Μη υποστηριζόμενος τύπος συσχετισμένου τιμολογίου",
+   "message_en": "Unsupported correlated invoice type",
+   "el_plain": "Ο τύπος του συσχετισμένου τιμολογίου που δηλώνετε δεν υποστηρίζεται για αυτή τη σύνδεση.",
+   "en_plain": "The type of correlated invoice you declared isn't supported for this link."
+  },
+  {
+   "space": "main",
+   "code": 323,
+   "message_el": "Ο χρήστης δεν μπορεί να χρησιμοποιήσει απευθείας αυτήν την υπηρεσία λόγω των ετήσιων ορίων ακαθάριστου εισοδήματος",
+   "message_en": "User cannot use directly this service due to annual gross income limits",
+   "el_plain": "Η επιχείρηση δεν μπορεί να χρησιμοποιήσει απευθείας αυτή την υπηρεσία επειδή ξεπερνά τα ετήσια όρια ακαθάριστου εισοδήματος — χρειάζεται διαφορετική διαδικασία/πάροχο.",
+   "en_plain": "The business cannot use this service directly because it exceeds the annual gross income limits — a different process/provider is needed."
+  },
+  {
+   "space": "main",
+   "code": 324,
+   "message_el": "Η απόρριψη ή η απόκλιση ταξινόμησης δεν επιτρέπεται να αποστέλλεται με αυτήν τη μέθοδο",
+   "message_en": "Classification rejection or deviation is not allowed to be sent with this method",
+   "el_plain": "Δεν επιτρέπεται να στείλετε απόρριψη ή απόκλιση χαρακτηρισμού μέσω αυτής της μεθόδου — χρησιμοποιήστε τη σωστή μέθοδο γι' αυτή την ενέργεια.",
+   "en_plain": "You cannot send a classification rejection or deviation through this method — use the correct method for this action."
+  },
+  {
+   "space": "main",
+   "code": 325,
+   "message_el": "Ο συνδυασμός του αρχικού τιμολογίου Κατηγορίας ΦΠΑ {ΚατηγορίαΦΠΑ} και της Κατηγορίας Απαλλαγής ΦΠΑ {ΚατηγορίαΑπαλλαγήςΦΠΑ} δεν βρέθηκαν στο Έγγραφο χαρακτηρισμού εξόδων",
+   "message_en": "Initial invoice's combination of vatCategory {vatCategory} and vatExemptionCategory {vatExemptionCategory} not found in ExpensesClassificationDoc",
+   "el_plain": "Ο συνδυασμός Κατηγορίας ΦΠΑ και Κατηγορίας Απαλλαγής ΦΠΑ που δηλώνετε στον χαρακτηρισμό εξόδων δεν βρίσκεται καθόλου στο αρχικό τιμολόγιο του προμηθευτή — ελέγξτε ότι αντιγράφετε σωστά τον συνδυασμό από το αρχικό παραστατικό.",
+   "en_plain": "The combination of VAT Category and VAT Exemption Category you declared in the expenses classification isn't found at all on the supplier's original invoice — check that you've copied the combination correctly from the original document."
+  },
+  {
+   "space": "main",
+   "code": 326,
+   "message_el": "Ο συνδυασμός του αρχικού τιμολογίου Κατηγορίας ΦΠΑ {ΚατηγορίαΦΠΑ}, Κατηγορίας Απαλλαγής ΦΠΑ {ΚατηγορίαΑπαλλαγήςΦΠΑ}, αξίας {αξίας} και ποσού ΦΠΑ {ποσόΦΠΑ} δεν ταιριάζουν με τους χαρακτηρισμούς",
+   "message_en": "Initial invoice's combination of vatCategory {vatCategory}, vatExemptionCategory {vatExemptionCategory}, amount {amount} and VAT amount {vatAmount} not matching classification's",
+   "el_plain": "Ο συνδυασμός Κατηγορίας ΦΠΑ, Κατηγορίας Απαλλαγής ΦΠΑ, αξίας και ποσού ΦΠΑ του χαρακτηρισμού δεν ταιριάζει ακριβώς με τα αντίστοιχα στοιχεία του αρχικού τιμολογίου — ελέγξτε τα ποσά.",
+   "en_plain": "The combination of VAT Category, VAT Exemption Category, amount, and VAT amount on the classification doesn't exactly match the corresponding figures on the original invoice — check the amounts."
+  },
+  {
+   "space": "main",
+   "code": 327,
+   "message_el": "Συνδυασμός Κατηγορίας ΦΠΑ {ΚατηγορίαΦΠΑ}, Κατηγορίας Απαλλαγής ΦΠΑ {ΚατηγορίαΑπαλλαγήςΦΠΑ}: το ποσό πρέπει να έχει την ίδια αναλογία με το ποσό ΦΠΑ",
+   "message_en": "Combination vatCategory {vatCategory}, vatExemptionCategory {vatExemptionCategory}: Amount must have same analogy with VAT amount",
+   "el_plain": "Για τον συγκεκριμένο συνδυασμό Κατηγορίας ΦΠΑ/Απαλλαγής, το ποσό που δηλώνετε δεν έχει τη σωστή αναλογία (το σωστό ποσοστό) σε σχέση με το ΦΠΑ που δηλώνετε.",
+   "en_plain": "The amount you declared doesn't have the correct ratio (the correct percentage) relative to the VAT you declared, for this combination of VAT Category/Exemption Category."
+  },
+  {
+   "space": "main",
+   "code": 328,
+   "message_el": "Συνδυασμός Κατηγορίας ΦΠΑ {ΚατηγορίαΦΠΑ}, Κατηγορίας Απαλλαγής ΦΠΑ {ΚατηγορίαΑπαλλαγήςΦΠΑ}: το ποσό ΦΠΑ υπερβαίνει αυτό του αρχικού τιμολογίου για τον ίδιο συνδυασμό",
+   "message_en": "Combination vatCategory {vatCategory}, vatExemptionCategory {vatExemptionCategory}: VAT amount exceedes the one of initial's invoice for same combination",
+   "el_plain": "Το ΦΠΑ που δηλώνετε για αυτόν τον συνδυασμό ξεπερνά το ΦΠΑ που είχε το αρχικό τιμολόγιο για τον ίδιο συνδυασμό — δεν μπορείτε να χαρακτηρίσετε παραπάνω ΦΠΑ απ' όσο υπήρχε αρχικά.",
+   "en_plain": "The VAT you're declaring for this combination exceeds the VAT that was on the original invoice for the same combination — you cannot classify more VAT than originally existed."
+  },
+  {
+   "space": "main",
+   "code": 329,
+   "message_el": "Συνδυασμός Κατηγορίας ΦΠΑ {ΚατηγορίαΦΠΑ}, Κατηγορίας Απαλλαγής ΦΠΑ {ΚατηγορίαΑπαλλαγήςΦΠΑ}: Ο συνδυασμός δε βρέθηκε στο αρχικό παραστατικό",
+   "message_en": "Combination vatCategory {vatCategory}, vatExemptionCategory {vatExemptionCategory}: Combination not found in initial invoice",
+   "el_plain": "Ο συνδυασμός Κατηγορίας ΦΠΑ και Κατηγορίας Απαλλαγής ΦΠΑ που δηλώνετε δεν βρίσκεται καθόλου στο αρχικό παραστατικό — ίδιο πρόβλημα με το 325 αλλά γενικότερο. Αυτό είναι το σφάλμα πίσω από το μήνυμα που δείχνει το SoftOne σχεδόν αυτολεξεί.",
+   "en_plain": "The combination of VAT Category and VAT Exemption Category you declared isn't found at all on the original document — the same issue as code 325 but more general. This is the error behind the message that SoftOne shows almost verbatim."
+  },
+  {
+   "space": "main",
+   "code": 330,
+   "message_el": "Απροσδόκητο τεχνικό σφάλμα για τη γραμμή ταξινόμησης",
+   "message_en": "Unexpected technical error for classification line",
+   "el_plain": "Απροσδόκητο τεχνικό σφάλμα σε γραμμή ταξινόμησης (χαρακτηρισμού) — δεν είναι σφάλμα λάθος-στοιχείων, είναι πρόβλημα επεξεργασίας. Δοκιμάστε ξανά· αν συνεχίζεται, επικοινωνήστε με τον πάροχο λογισμικού.",
+   "en_plain": "An unexpected technical error occurred on a classification (characterization) line — this isn't a data-entry error, it's a processing issue. Try resending; if it persists, contact your software provider."
+  },
+  {
+   "space": "main",
+   "code": 331,
+   "message_el": "Δεν ήταν δυνατή η φόρτωση/δεν βρέθηκε έγκυρο έγγραφο επικύρωσης για ταξινόμηση με κατηγορία {κατηγορία_ταξινόμησης} και τύπο {τύπος_ταξινόμησης}",
+   "message_en": "Could not load/found valid validation doc for classification with category {classification_category} and type {classification_type}",
+   "el_plain": "Δεν βρέθηκε έγκυρο έγγραφο επικύρωσης (κανόνες ελέγχου) για τον συγκεκριμένο συνδυασμό κατηγορίας/τύπου ταξινόμησης — πιθανό τεχνικό θέμα στο σύστημα της ΑΑΔΕ ή σε ασυνήθιστο συνδυασμό.",
+   "en_plain": "No valid validation document (set of checking rules) was found for this combination of classification category/type — likely a technical issue on AADE's system, or an unusual combination."
+  },
+  {
+   "space": "main",
+   "code": 332,
+   "message_el": "Σε περίπτωση απαλλαγής ΦΠΑ, το άθροισμα των ποσών των ταξινομήσεων Ε3 και το άθροισμα των ποσών ΦΠΑ των ταξινομήσεων ΦΠΑ πρέπει να είναι ίσο με τη συνολική καθαρή αξία του τιμολογίου συν τους φόρους που πρέπει να ταξινομηθούν συν το ποσό του μη εξαιρούμενου ΦΠΑ",
+   "message_en": "In case of VAT exemption sum of E3 classifications' amounts and sum of VAT classifications' vat amounts must be equal to invoice total net value plus taxes to be classified plus excluded vat amount",
+   "el_plain": "Σε περίπτωση απαλλαγής ΦΠΑ, υπάρχει συγκεκριμένος μαθηματικός κανόνας που πρέπει να ισχύει ανάμεσα στα ποσά Ε3 ταξινόμησης, ΦΠΑ ταξινόμησης και τη συνολική αξία του τιμολογίου — τα ποσά σας δεν τον ικανοποιούν. Συνήθως χρειάζεται έλεγχος από τον πάροχο λογισμικού σας.",
+   "en_plain": "In cases of VAT exemption, there's a specific mathematical rule that must hold between the E3 classification amounts, the VAT classification amounts, and the total invoice value — your amounts don't satisfy it. This usually needs checking by your software provider."
+  },
+  {
+   "space": "main",
+   "code": 333,
+   "message_el": "Το άθροισμα των ποσών των ταξινομήσεων E3 πρέπει να είναι ίσο με τη συνολική καθαρή αξία του τιμολογίου συν τους φόρους που πρέπει να ταξινομηθούν",
+   "message_en": "Sum of E3 classifications' amounts must be equal to invoice total net value plus taxes to be classified",
+   "el_plain": "Το άθροισμα των ποσών ταξινόμησης Ε3 πρέπει να ισούται με τη συνολική καθαρή αξία του τιμολογίου συν τους φόρους που πρέπει να ταξινομηθούν — δεν ταιριάζει.",
+   "en_plain": "The sum of the E3 classification amounts must equal the invoice's total net value plus the taxes to be classified — it doesn't match."
+  },
+  {
+   "space": "main",
+   "code": 334,
+   "message_el": "Συνδυασμός Κατηγορία ΦΠΑ {Πεδίο1}, Κατηγορία Απαλλαγής ΦΠΑ {Πεδίο2}: Σε περίπτωση χωρίς υποχρέωση ΦΠΑ, απαιτείται ταξινόμηση με παρόμοια κατηγορία απαλλαγής ΦΠΑ, κατηγορία ΦΠΑ 24% ή 17% και τύπο ταξινόμησης 366",
+   "message_en": "Combination vatCategory {field1}, vatExemptionCategory {field2}: In case of without VAT obligation, a classification with similar VAT exemption category, VAT category of 24% or 17% and classification type 366 is required",
+   "el_plain": "Σε περίπτωση χωρίς υποχρέωση ΦΠΑ, για συγκεκριμένο συνδυασμό κατηγοριών απαιτείται μια επιπλέον ταξινόμηση με συντελεστή ΦΠΑ 24% ή 17% και τύπο 366 — λείπει.",
+   "en_plain": "In cases without a VAT obligation, for a specific combination of categories, an additional classification with a 24% or 17% VAT rate and type 366 is required — it's missing."
+  },
+  {
+   "space": "main",
+   "code": 335,
+   "message_el": "Η Ταξινόμηση Εξόδων Αποστολής ανά Τιμολόγιο δεν υποστηρίζεται για τιμολόγια καυσίμων ή τιμολόγια τύπου 1.5",
+   "message_en": "SendExpensesClassificationPerInvoice method is not supported for fuel invoices or invoices of type 1.5",
+   "el_plain": "Η μέθοδος αποστολής χαρακτηρισμού εξόδων ανά τιμολόγιο (SendExpensesClassificationPerInvoice) δεν δουλεύει για τιμολόγια καυσίμων ή τύπου 1.5 — χρησιμοποιήστε άλλη μέθοδο γι' αυτούς τους τύπους.",
+   "en_plain": "The SendExpensesClassificationPerInvoice method doesn't work for fuel invoices or invoices of type 1.5 — use a different method for these types."
+  },
+  {
+   "space": "main",
+   "code": 336,
+   "message_el": "Σε περίπτωση απαλλαγής από ΦΠΑ, πρέπει να αναφέρεται ποσοστό του ποσού ΦΠΑ στην ταξινόμηση Ε3 με κατηγορία 2.5",
+   "message_en": "In case of VAT exemption a percentage of vat amount must be referred in E3 classification with category 2.5",
+   "el_plain": "Σε περίπτωση απαλλαγής από ΦΠΑ, πρέπει να αναφέρετε ποσοστό του ΦΠΑ σε ταξινόμηση Ε3 με κατηγορία 2.5 — λείπει.",
+   "en_plain": "In cases of VAT exemption, you must report a percentage of the VAT amount in an E3 classification with category 2.5 — it's missing."
+  },
+  {
+   "space": "main",
+   "code": 337,
+   "message_el": "Συνδυασμός Κατηγορία ΦΠΑ {Πεδίο1}, Κατηγορία Απαλλαγής ΦΠΑ {Πεδίο2}: Τα πεδία Ποσό ΦΠΑ, Κατηγορία ΦΠΑ και Κατηγορία Απαλλαγής ΦΠΑ πρέπει να είναι μηδενικά όταν δημοσιεύονται ταξινομήσεις ανά γραμμή",
+   "message_en": "Combination vatCategory {field1}, vatExemptionCategory {field2}: Fields vatAmount, vatCategory and vatExemptionCategory must be null when classifications are posted per line",
+   "el_plain": "Όταν στέλνετε ταξινομήσεις ανά γραμμή (όχι συνολικά), τα πεδία Ποσό ΦΠΑ, Κατηγορία ΦΠΑ και Κατηγορία Απαλλαγής ΦΠΑ πρέπει να είναι κενά/μηδενικά — τα έχετε συμπληρώσει.",
+   "en_plain": "When you send classifications per line (not in total), the fields VAT Amount, VAT Category, and VAT Exemption Category must be blank — you've filled them in."
+  },
+  {
+   "space": "main",
+   "code": 338,
+   "message_el": "Απαγορεύεται ο χαρακτηρισμός για τη σειρά τιμολογίων {αριθμός γραμμής} λόγω του Τύπος rec ή του Τύπου Στοιχείου: Τιμή",
+   "message_en": "Classification is forbidden for invoice row {linenumber} because of its recType or its detailType Value",
+   "el_plain": "Δεν επιτρέπεται χαρακτηρισμός σε αυτή τη γραμμή τιμολογίου λόγω του Τύπου rec ή του Τύπου Στοιχείου της γραμμής — αφαιρέστε τον χαρακτηρισμό από εκεί.",
+   "en_plain": "Classification is not allowed on this invoice row due to its rec Type or Detail Type — remove the characterization from there."
+  },
+  {
+   "space": "main",
+   "code": 339,
+   "message_el": "{μήνυμα} χαρακτηρισμός δεν επιτρέπεται για τη γραμμή παραστατικού {αριθμός γραμμής} λόγω της τιμής του Τύπου Στοιχείου [Πιθανές τιμές {msg}: {'Χαρακτηρισμός εσόδων', 'Χαρακτηρισμός Εξόδων'}]",
+   "message_en": "{msg} classification is forbidden for invoice row {linenumber} because of its detailType value [Possible {msg} values: {'incomeClassification', 'expensesClassification'}]",
+   "el_plain": "Χαρακτηρισμός εσόδων ή εξόδων (ανάλογα τι αναφέρει το μήνυμα) δεν επιτρέπεται σε αυτή τη γραμμή λόγω της τιμής του Τύπου Στοιχείου της.",
+   "en_plain": "Income or expenses classification (depending on what the message names) is not allowed on this row because of its Detail Type value."
+  },
+  {
+   "space": "main",
+   "code": 340,
+   "message_el": "Το πεδίο Τρόπος Ανάρτησης Χαρακτηρισμού (ClassificationPostMode) δεν πρέπει να περιέχεται σε xml",
+   "message_en": "ClassificationPostMode field must not be contained in xml",
+   "el_plain": "Το πεδίο ClassificationPostMode (τρόπος ανάρτησης χαρακτηρισμού) δεν πρέπει να υπάρχει καθόλου στο XML που στέλνετε — αφαιρέστε το.",
+   "en_plain": "The ClassificationPostMode field must not appear in the XML you're sending — remove it."
+  },
+  {
+   "space": "main",
+   "code": 341,
+   "message_el": "Ο κωδικός κατάταξης ΦΠΑ δαπανών NOT_VAT_295 δεν επιτρέπεται να αναρτάται για τιμολόγια τύπου 14.1 και 14.3",
+   "message_en": "Expenses VAT classification code NOT_VAT_295 is not allowed to be posted for invoices of type 14.1 and 14.3",
+   "el_plain": "Ο κωδικός κατάταξης ΦΠΑ δαπανών NOT_VAT_295 δεν επιτρέπεται για τιμολόγια τύπου 14.1 και 14.3 — χρησιμοποιήστε άλλον κωδικό κατάταξης.",
+   "en_plain": "The expenses VAT classification code NOT_VAT_295 is not allowed for invoice types 14.1 and 14.3 — use a different classification code."
+  },
+  {
+   "space": "main",
+   "code": 401,
+   "message_el": "Η εκ νέου αποστολή μεθόδων πληρωμής δεν επιτρέπεται για τον τύπο τιμολογίου του αρχικού",
+   "message_en": "Resending payments methods is not allowed for initial's invoice type",
+   "el_plain": "Δεν επιτρέπεται να ξαναστείλετε (να ενημερώσετε) τους Τρόπους Πληρωμής για τιμολόγια αυτού του τύπου — η ενημέρωση τρόπων πληρωμής επιτρέπεται μόνο για συγκεκριμένους τύπους αρχικού τιμολογίου.",
+   "en_plain": "Resending payment methods is not allowed for the original invoice's type — updating payment methods is only allowed for specific original invoice types."
+  },
+  {
+   "space": "main",
+   "code": 402,
+   "message_el": "Τουλάχιστον ένα στοιχείο τρόπου πληρωμής πρέπει να είναι τύπου POS",
+   "message_en": "At least one payment method detail must be of POS type",
+   "el_plain": "Πρέπει τουλάχιστον ένας από τους Τρόπους Πληρωμής που δηλώνετε να είναι τύπου POS — δεν έχετε δηλώσει κανέναν POS.",
+   "en_plain": "At least one of the payment methods you declared must be of POS type — you haven't declared any POS payment."
+  },
+  {
+   "space": "main",
+   "code": 403,
+   "message_el": "Το τιμολόγιο με MARK {mark} στάλθηκε από τον πάροχο. Οι Τρόποι Πληρωμής πρέπει να περιέχουν την υπογραφή του παρόχου",
+   "message_en": "Invoice with MARK {mark} was sent by provider. Payment Methods must contain provider signature",
+   "el_plain": "Το τιμολόγιο στάλθηκε από πάροχο λογισμικού, οπότε οι Τρόποι Πληρωμής πρέπει να περιέχουν την ψηφιακή υπογραφή του παρόχου — λείπει.",
+   "en_plain": "The invoice was sent by a software provider, so the Payment Methods must contain the provider's digital signature — it's missing."
+  },
+  {
+   "space": "main",
+   "code": 404,
+   "message_el": "Το τιμολόγιο με MARK {mark} στάλθηκε από ERP. Οι τρόποι πληρωμής δεν πρέπει να περιέχουν υπογραφή παρόχου",
+   "message_en": "Invoice with MARK {mark} was sent by ERP. Payment Methods must not contain provider signature",
+   "el_plain": "Το τιμολόγιο στάλθηκε απευθείας από ERP, οπότε οι Τρόποι Πληρωμής ΔΕΝ πρέπει να περιέχουν υπογραφή παρόχου — την έχετε βάλει εκ λάθους.",
+   "en_plain": "The invoice was sent directly by an ERP, so the Payment Methods must NOT contain a provider signature — you've added one by mistake."
+  },
+  {
+   "space": "main",
+   "code": 405,
+   "message_el": "Το τιμολόγιο με MARK {mark} στάλθηκε από τον πάροχο. Οι τρόποι πληρωμής δεν πρέπει να περιέχουν διακριτικό ECR",
+   "message_en": "Invoice with MARK {mark} was sent by provider. Payment Methods must not contain ECR token",
+   "el_plain": "Το τιμολόγιο στάλθηκε από πάροχο λογισμικού, οπότε οι Τρόποι Πληρωμής ΔΕΝ πρέπει να περιέχουν διακριτικό ECR (ταμειακής) — το έχετε βάλει εκ λάθους.",
+   "en_plain": "The invoice was sent by a software provider, so the Payment Methods must NOT contain an ECR (cash register) token — you've added one by mistake."
+  },
+  {
+   "space": "main",
+   "code": 406,
+   "message_el": "Το τιμολόγιο με MARK {mark} στάλθηκε από ERP. Οι τρόποι πληρωμής πρέπει να περιέχουν διακριτικό ECR",
+   "message_en": "Invoice with MARK {mark} was sent by ERP. Payment Methods must contain ECR token",
+   "el_plain": "Το τιμολόγιο στάλθηκε απευθείας από ERP, οπότε οι Τρόποι Πληρωμής πρέπει να περιέχουν διακριτικό ECR (ταμειακής) — λείπει.",
+   "en_plain": "The invoice was sent directly by an ERP, so the Payment Methods must contain an ECR (cash register) token — it's missing."
+  },
+  {
+   "space": "main",
+   "code": 407,
+   "message_el": "Το συνολικό ποσό των τρόπων πληρωμής πρέπει να είναι ίσο ή μικρότερο από τη συνολική αξία του αρχικού τιμολογίου",
+   "message_en": "Payment Methods total amount must be equal to or less than initial invoice's total value",
+   "el_plain": "Το συνολικό ποσό των Τρόπων Πληρωμής πρέπει να είναι ίσο ή μικρότερο από τη συνολική αξία του αρχικού τιμολογίου — δηλώσατε μεγαλύτερο ποσό πληρωμής απ' όσο είναι το τιμολόγιο.",
+   "en_plain": "The total amount of the Payment Methods must be equal to or less than the total value of the original invoice — you've declared a payment amount greater than the invoice total."
+  },
+  {
+   "space": "main",
+   "code": 408,
+   "message_el": "Τιμολόγιο με MARK {mark_τιμολογίου}: Δεν είναι δυνατή η εκ νέου αποστολή των τρόπων πληρωμής για τιμολόγια που δημιουργούνται από την εφαρμογή timologio",
+   "message_en": "Invoice with ΜΑΡΚ {invoice_mark}: Payment Methods cannot be resent for invoices created by timologio application",
+   "el_plain": "Δεν μπορείτε να ξαναστείλετε Τρόπους Πληρωμής για τιμολόγιο που δημιουργήθηκε από την εφαρμογή timologio.gov.gr της ΑΑΔΕ — η ενημέρωση πρέπει να γίνει από εκεί.",
+   "en_plain": "You cannot resend Payment Methods for an invoice created through AADE's timologio.gov.gr app — the update has to be made there."
+  },
+  {
+   "space": "main",
+   "code": 409,
+   "message_el": "Το πεδίο EndToEndReferenceID απαγορεύεται για λεπτομέρειες μεθόδου πληρωμής τύπου ίσου με POS",
+   "message_en": "EndToΕndReferenceID field is forbidden for paymentMethodDetails of type equal to POS",
+   "el_plain": "Το πεδίο EndToEndReferenceID δεν επιτρέπεται όταν ο τρόπος πληρωμής είναι τύπου POS — αφαιρέστε το.",
+   "en_plain": "The EndToEndReferenceID field is not allowed when the payment method is of type POS — remove it."
+  },
+  {
+   "space": "main",
+   "code": null,
+   "message_el": "Μη αναμενόμενο σφάλμα συνθήκης",
+   "message_en": "Unexpected condition error",
+   "el_plain": "Απροσδόκητο, μη κατηγοριοποιημένο σφάλμα συστήματος — δεν αφορά συγκεκριμένο λάθος στοιχείων. Δοκιμάστε ξανά την αποστολή· αν επαναλαμβάνεται, επικοινωνήστε με τον πάροχο του λογισμικού σας ή με την ΑΑΔΕ.",
+   "en_plain": "An unexpected, unclassified system error — not tied to a specific data mistake. Try resending; if it keeps happening, contact your software provider or AADE."
+  },
+  {
+   "space": "delivery_note",
+   "code": null,
+   "message_el": "Λείπει η κεφαλίδα Aade-user-id",
+   "message_en": "Aade-user-id header is missing",
+   "el_plain": "Λείπει από το αίτημα η κεφαλίδα Aade-user-id — το λογισμικό δεν έστειλε τα στοιχεία σύνδεσης.",
+   "en_plain": "Aade-user-id header is missing from the request — the software didn't send the login credentials."
+  },
+  {
+   "space": "delivery_note",
+   "code": null,
+   "message_el": "Το κλειδί πρόσβασης δεν αντιστοιχεί στο δεδομένο αναγνωριστικό χρήστη (User Id)",
+   "message_en": "Access Key does not correspond to given User Id",
+   "el_plain": "Το Access Key δεν αντιστοιχεί στο User Id που δηλώνετε — ελέγξτε τα διαπιστευτήρια.",
+   "en_plain": "The Access Key doesn't match the User Id you're providing — check your credentials."
+  },
+  {
+   "space": "delivery_note",
+   "code": null,
+   "message_el": "Περάστε το MARK στις παραμέτρους ή στο σώμα του http αιτήματος",
+   "message_en": "Please pass mark in the request parameters or body",
+   "el_plain": "Λείπει το MARK (αριθμός καταχώρησης) του παραστατικού διακίνησης από το αίτημα.",
+   "en_plain": "The MARK (registration number) of the delivery note document is missing from the request."
+  },
+  {
+   "space": "delivery_note",
+   "code": null,
+   "message_el": "Γενικό Σφάλμα Εξαίρεσης",
+   "message_en": "General Exception Error",
+   "el_plain": "Γενικό, μη κατηγοριοποιημένο σφάλμα — δοκιμάστε ξανά ή δείτε το log του λογισμικού.",
+   "en_plain": "A generic, unclassified error — try again or check your software's log."
+  },
+  {
+   "space": "delivery_note",
+   "code": 100,
+   "message_el": "Σφάλμα επικύρωσης σύνταξης XML",
+   "message_en": "XML Syntax Validation Error",
+   "el_plain": "Το XML που στείλατε για τη διακίνηση έχει λάθος στη σύνταξη του — τεχνικό πρόβλημα στο ίδιο το αρχείο, πριν ελεγχθεί το περιεχόμενο.",
+   "en_plain": "The XML you submitted for the delivery note has a syntax error — a technical problem in the file itself, before the content is even checked."
+  },
+  {
+   "space": "delivery_note",
+   "code": 800,
+   "message_el": "Η κλήση της μεθόδου (RegisterTransfer, ConfirmDeliveryOutcome) δεν επιτρέπεται λόγω της τρέχουσας κατάστασης της διακίνησης (π.χ. λάθος status)",
+   "message_en": "The method call (RegisterTransfer, ConfirmDeliveryOutcome) is not allowed due to the current state of the transaction (e.g. incorrect status)",
+   "el_plain": "Δεν μπορείτε να καλέσετε αυτή τη μέθοδο (π.χ. RegisterTransfer, ConfirmDeliveryOutcome) επειδή η διακίνηση βρίσκεται σε κατάσταση που δεν το επιτρέπει — π.χ. προσπαθείτε να καταχωρήσετε μεταφορά σε δελτίο που έχει ήδη παραδοθεί ή απορριφθεί. Ελέγξτε την τρέχουσα κατάσταση (status) του δελτίου πρώτα.",
+   "en_plain": "You can't call this method (e.g. RegisterTransfer, ConfirmDeliveryOutcome) because the delivery note is in a state that doesn't allow it — e.g. you're trying to register a transfer on a note that has already been delivered or rejected. Check the note's current status first."
+  },
+  {
+   "space": "delivery_note",
+   "code": 801,
+   "message_el": "Το παραστατικό δεν μπορεί να ακυρωθεί λόγω της τρέχουσας κατάστασης διακίνησης (αφορά τη μέθοδο CancelDeliveryNote)",
+   "message_en": "Invoice cannot be canceled due to its current movement status (regards CancelDeliveryNote method)",
+   "el_plain": "Το παραστατικό δεν μπορεί να ακυρωθεί λόγω της τρέχουσας κατάστασης διακίνησής του (αφορά τη μέθοδο CancelDeliveryNote) — π.χ. έχει ήδη παραδοθεί.",
+   "en_plain": "The document cannot be cancelled given its current movement status (concerns the CancelDeliveryNote method) — e.g. it has already been delivered."
+  },
+  {
+   "space": "delivery_note",
+   "code": 802,
+   "message_el": "Το παραστατικό δεν μπορεί να απορριφθεί λόγω της τρέχουσας κατάστασης διακίνησης (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Invoice cannot be rejected due to its current movement status (regards RejectDeliveryNote method)",
+   "el_plain": "Το παραστατικό δεν μπορεί να απορριφθεί λόγω της τρέχουσας κατάστασης διακίνησής του (αφορά RejectDeliveryNote).",
+   "en_plain": "The document cannot be rejected given its current movement status (concerns RejectDeliveryNote)."
+  },
+  {
+   "space": "delivery_note",
+   "code": 803,
+   "message_el": "Ο χρήστης δεν μπορεί να απορρίψει το παραστατικό. Μόνο ο λήπτης έχει αυτό το δικαίωμα (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "The user cannot reject the invoice. Only the recipient has this right (regards RejectDeliveryNote method)",
+   "el_plain": "Μόνο ο λήπτης (παραλήπτης) του δελτίου έχει δικαίωμα να το απορρίψει — εσείς δεν είστε ο λήπτης σε αυτή την περίπτωση.",
+   "en_plain": "Only the recipient has the right to reject the delivery note (concerns RejectDeliveryNote) — you are not the recipient in this case."
+  },
+  {
+   "space": "delivery_note",
+   "code": 804,
+   "message_el": "Το παραστατικό δεν μπορεί να απορριφθεί λόγω του τύπου του (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Invoice cannot be rejected due to its type (regards RejectDeliveryNote method)",
+   "el_plain": "Αυτό το παραστατικό δεν μπορεί να απορριφθεί λόγω του τύπου του — η RejectDeliveryNote δεν δουλεύει για κάθε τύπο παραστατικού.",
+   "en_plain": "This document cannot be rejected because of its type — RejectDeliveryNote doesn't work for every document type."
+  },
+  {
+   "space": "delivery_note",
+   "code": 805,
+   "message_el": "Η κλήση της μεθόδου RegisterTransfer για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται λόγω του τύπου του: (π.χ 1.1 (με την ένδειξη isDeliveryNote = false), Δεν είναι παραστατικό διακίνησης)",
+   "message_en": "Cannot call RegisterTransfer for Invoice with MARK: {mark} because of its invoiceType: (e.g 1.1 (with isDeliveryNote = false), It is not deliveryNote)",
+   "el_plain": "Καλέσατε RegisterTransfer (καταχώρηση μεταφοράς) σε παραστατικό που δεν είναι δελτίο αποστολής (π.χ. απλό τιμολόγιο 1.1 χωρίς ένδειξη isDeliveryNote=true) — αυτή η μέθοδος δουλεύει μόνο για δελτία αποστολής.",
+   "en_plain": "You called RegisterTransfer (register transfer) on a document that isn't a delivery note (e.g. a plain invoice of type 1.1 without isDeliveryNote=true) — this method only works for delivery notes."
+  },
+  {
+   "space": "delivery_note",
+   "code": 806,
+   "message_el": "Δεν βρέθηκε QR!",
+   "message_en": "Not Found QR!",
+   "el_plain": "Δεν βρέθηκε το QR κωδικό που δηλώσατε — ελέγξτε ότι είναι σωστός/ενεργός.",
+   "en_plain": "The QR code you specified was not found — check that it's correct/active."
+  },
+  {
+   "space": "delivery_note",
+   "code": 807,
+   "message_el": "Μη έγκυρο QR!",
+   "message_en": "Invalid QR!",
+   "el_plain": "Το QR κωδικό που δηλώσατε δεν είναι έγκυρο (π.χ. λάθος μορφή).",
+   "en_plain": "The QR code you specified is not valid (e.g. wrong format)."
+  },
+  {
+   "space": "delivery_note",
+   "code": 808,
+   "message_el": "Δεν βρέθηκε παραστατικό για αυτό το QR",
+   "message_en": "No Invoice found for this QR!",
+   "el_plain": "Δεν βρέθηκε κανένα παραστατικό που να αντιστοιχεί σε αυτό το QR.",
+   "en_plain": "No document was found that corresponds to this QR code."
+  },
+  {
+   "space": "delivery_note",
+   "code": 809,
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Το παραστατικό έχει ακυρωθεί",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The invoice has been cancelled",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης (ConfirmDeliveryOutcome) γιατί το παραστατικό έχει ακυρωθεί.",
+   "en_plain": "You cannot confirm the delivery outcome (ConfirmDeliveryOutcome) because the document has been cancelled."
+  },
+  {
+   "space": "delivery_note",
+   "code": 810,
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Το παραστατικό διακίνησης έχει απορριφθεί",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The delivery note has been rejected",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί το δελτίο αποστολής έχει ήδη απορριφθεί.",
+   "en_plain": "You cannot confirm the delivery outcome because the delivery note has already been rejected."
+  },
+  {
+   "space": "delivery_note",
+   "code": 811,
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Η παράδοση του έχει ολοκληρωθεί",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The delivery has already been completed",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί η παράδοση έχει ήδη ολοκληρωθεί — δεν επιτρέπεται δεύτερη επιβεβαίωση.",
+   "en_plain": "You cannot confirm the delivery outcome because the delivery has already been completed — a second confirmation isn't allowed."
+  },
+  {
+   "space": "delivery_note",
+   "code": 812,
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Η παράδοση του έχει δηλωθεί ότι έχει αποτύχει (δεν πραγματοποιήθηκε)",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. The delivery has already been failed",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί έχει ήδη δηλωθεί ότι η παράδοση απέτυχε.",
+   "en_plain": "You cannot confirm the delivery outcome because the delivery has already been declared failed."
+  },
+  {
+   "space": "delivery_note",
+   "code": 813,
+   "message_el": "Η κλήση της μεθόδου ConfirmDeliveryOutcome για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Δεν έχει ξεκινήσει ακόμα η διακίνηση του. Τρέχουσα κατάσταση διακίνησης: Registered (Το παραστατικό διακίνησης έχει εκδοθεί επιτυχώς.)",
+   "message_en": "Cannot confirm delivery outcome for Invoice with MARK: {mark}. It has not been dispatched yet. Current status: Registered",
+   "el_plain": "Δεν μπορείτε να επιβεβαιώσετε αποτέλεσμα παράδοσης γιατί η διακίνηση δεν έχει ξεκινήσει ακόμα — βρίσκεται ακόμη στην κατάσταση 'Registered' (έχει εκδοθεί επιτυχώς αλλά δεν έχει σταλεί ακόμα προς παράδοση).",
+   "en_plain": "You cannot confirm the delivery outcome because the transport hasn't started yet — it's still in the 'Registered' status (the delivery note has been issued successfully but hasn't yet been dispatched)."
+  },
+  {
+   "space": "delivery_note",
+   "code": 814,
+   "message_el": "Το πεδίο deliveredPackaging είναι υποχρεωτικό όταν το πεδίο outcome (αποτέλεσμα της παράδοσης) έχει την τιμή: PARTIAL! (αφορά τη μέθοδο ConfirmDeliveryOutcome)",
+   "message_en": "deliveredPackaging is required when outcome is PARTIAL! (regards ConfirmDeliveryOutcome method)",
+   "el_plain": "Όταν δηλώνετε ότι το αποτέλεσμα παράδοσης είναι PARTIAL (μερική παράδοση), είναι υποχρεωτικό να συμπληρώσετε και το πεδίο deliveredPackaging (τι ακριβώς παραδόθηκε) — λείπει.",
+   "en_plain": "When you declare the delivery outcome as PARTIAL (partial delivery), it's mandatory to also fill in the deliveredPackaging field (what exactly was delivered) — it's missing."
+  },
+  {
+   "space": "delivery_note",
+   "code": 815,
+   "message_el": "Μη έγκυρη τιμή του πεδίου packagingType. Οι τιμές του πρέπει να είναι μεταξύ 1 και 6",
+   "message_en": "Invalid packagingType: {value}. Must be between 1 and 6",
+   "el_plain": "Η τιμή του πεδίου packagingType (τύπος συσκευασίας) πρέπει να είναι αριθμός από 1 έως 6 — έχετε βάλει εκτός εύρους τιμή.",
+   "en_plain": "The value of the packagingType field (packaging type) must be a number from 1 to 6 — you've entered a value outside that range."
+  },
+  {
+   "space": "delivery_note",
+   "code": 816,
+   "message_el": "Μη έγκυρη τιμή του πεδίου quantity. Η τιμή του πρέπει να είναι μεγαλύτερη του 0",
+   "message_en": "Invalid quantity: {value}. Must be greater than 0",
+   "el_plain": "Η τιμή του πεδίου quantity (ποσότητα) πρέπει να είναι μεγαλύτερη του 0.",
+   "en_plain": "The value of the quantity field must be greater than 0."
+  },
+  {
+   "space": "delivery_note",
+   "code": 817,
+   "message_el": "Μόνο ο μεταφορέας μπορεί να θέσει την τιμή NONE (αποτυχία παράδοσης) στο πεδίο outcome (αποτέλεσμα της παράδοσης) (αφορά τη μέθοδο ConfirmDeliveryOutcome)",
+   "message_en": "Only the carrier can set outcome to NONE (failed delivery)! (regards ConfirmDeliveryOutcome method)",
+   "el_plain": "Μόνο ο μεταφορέας (ο μετακινών τα αγαθά, όχι ο παραλήπτης) μπορεί να δηλώσει αποτέλεσμα παράδοσης NONE (αποτυχία παράδοσης).",
+   "en_plain": "Only the carrier can set the outcome field (delivery outcome) to NONE (failed delivery)."
+  },
+  {
+   "space": "delivery_note",
+   "code": 818,
+   "message_el": "Ο λήπτης δεν μπορεί να θέσει την τιμή NONE (αποτυχία παράδοσης) στο πεδίο outcome (αποτέλεσμα της παράδοσης) στην περίπτωση Β2Β διακίνησης (αφορά τη μέθοδο ConfirmDeliveryOutcome)",
+   "message_en": "Recipient cannot set outcome to NONE in B2B scenario!! (regards ConfirmDeliveryOutcome method)",
+   "el_plain": "Σε σενάριο Β2Β (μεταξύ επιχειρήσεων), ο παραλήπτης δεν μπορεί να δηλώσει αποτέλεσμα παράδοσης NONE — αυτό το δικαίωμα έχει μόνο ο μεταφορέας.",
+   "en_plain": "In a B2B delivery scenario, the recipient cannot set the outcome to NONE — only the carrier has that right."
+  },
+  {
+   "space": "delivery_note",
+   "code": 819,
+   "message_el": "Δεν επιτρέπεται η κλήση της μεθόδου ConfirmDeliveryOutcome. Ο μεταφορέας έχει ήδη δηλώσει παράδοση. Μόνο ο λήπτης μπορεί να την καλέσει για επιβεβαίωση παραλαβής",
+   "message_en": "Cannot confirm delivery outcome. The carrier has already declared the delivery. Only the recipient can confirm",
+   "el_plain": "Ο μεταφορέας έχει ήδη δηλώσει την παράδοση — μόνο ο παραλήπτης μπορεί τώρα να καλέσει ConfirmDeliveryOutcome για να επιβεβαιώσει την παραλαβή, όχι ξανά ο μεταφορέας.",
+   "en_plain": "The carrier has already declared the delivery — only the recipient can now call ConfirmDeliveryOutcome to confirm receipt, not the carrier again."
+  },
+  {
+   "space": "delivery_note",
+   "code": 820,
+   "message_el": "Δεν βρέθηκε το ομαδικό (Group) QR ή έχει λήξει η διάρκεια του",
+   "message_en": "Group QR not found or has expired",
+   "el_plain": "Δεν βρέθηκε το ομαδικό (Group) QR κωδικό ή έχει λήξει η ισχύς του — π.χ. ένα QR για πολλαπλά δελτία αποστολής μαζί.",
+   "en_plain": "The Group QR code was not found, or it has expired — e.g. a QR code covering multiple delivery notes together."
+  },
+  {
+   "space": "delivery_note",
+   "code": 821,
+   "message_el": "Η κλήση της μεθόδου RegisterTransfer για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται. Το παραστατικό έχει ακυρωθεί",
+   "message_en": "Cannot call RegisterTransfer for Invoice with MARK: {mark}. The invoice has been cancelled",
+   "el_plain": "Δεν μπορείτε να καταχωρήσετε μεταφορά (RegisterTransfer) επειδή το παραστατικό έχει ακυρωθεί.",
+   "en_plain": "You cannot register a transfer (RegisterTransfer) because the document has been cancelled."
+  },
+  {
+   "space": "delivery_note",
+   "code": 822,
+   "message_el": "Η κλήση της μεθόδου RejectDeliveryNote για το παραστατικό με ΜΑΡΚ: {mark} δεν επιτρέπεται λόγω της τρέχουσας κατάστασης της διακίνησης του: {DeliveryStatus}. Μόνο παραστατικά στις καταστάσεις Registered, InTransit ή DeliveredByCarrier μπορούν να απορριφθούν",
+   "message_en": "Cannot call RejectDeliveryNote for Invoice with MARK: {mark} due to its current movement status: {DeliveryStatus}. Only Registered or InTransit or DeliveredByCarrier can be rejected",
+   "el_plain": "Δεν μπορείτε να απορρίψετε αυτό το παραστατικό (RejectDeliveryNote) λόγω της τρέχουσας κατάστασης διακίνησής του — μόνο παραστατικά στις καταστάσεις Registered, InTransit ή DeliveredByCarrier μπορούν να απορριφθούν.",
+   "en_plain": "You cannot reject this document (RejectDeliveryNote) because of its current movement status — only documents in the Registered, InTransit, or DeliveredByCarrier states can be rejected."
+  },
+  {
+   "space": "delivery_note",
+   "code": 823,
+   "message_el": "Δεν επιτρέπονται και το QrUrl και το invoiceMark πεδίο (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Both QrUrl and invoiceMark are not allowed (regards RejectDeliveryNote method)",
+   "el_plain": "Δεν επιτρέπεται να δηλώσετε ΚΑΙ QrUrl ΚΑΙ invoiceMark μαζί σε αυτή τη μέθοδο (RejectDeliveryNote) — επιλέξτε το ένα από τα δύο.",
+   "en_plain": "You cannot specify BOTH QrUrl and invoiceMark together in this method (RejectDeliveryNote) — choose one or the other."
+  },
+  {
+   "space": "delivery_note",
+   "code": 824,
+   "message_el": "Απαιτείται είτε το QrUrl ή το invoiceMark πεδίο (αφορά τη μέθοδο RejectDeliveryNote)",
+   "message_en": "Either QrUrl or invoiceMark is required (regards RejectDeliveryNote method)",
+   "el_plain": "Απαιτείται είτε το QrUrl είτε το invoiceMark σε αυτή τη μέθοδο (RejectDeliveryNote) — δεν δηλώσατε κανένα από τα δύο.",
+   "en_plain": "Either QrUrl or invoiceMark is required in this method (RejectDeliveryNote) — you haven't supplied either."
+  },
+  {
+   "space": "delivery_note",
+   "code": null,
+   "message_el": "Μη αναμενόμενο σφάλμα συνθήκης",
+   "message_en": "Unexpected condition error",
+   "el_plain": "Απροσδόκητο, μη κατηγοριοποιημένο σφάλμα συστήματος — δοκιμάστε ξανά· αν επαναλαμβάνεται επικοινωνήστε με τον πάροχο του λογισμικού σας.",
+   "en_plain": "An unexpected, unclassified system error — try again; if it keeps happening, contact your software provider."
+  },
+  {
+   "space": "esend",
+   "code": 1,
+   "message_el": "Λάθος ονομασία αρχείου S.TXT ή S.TMP",
+   "message_en": "Invalid S.TXT or S.TMP filename",
+   "el_plain": "Το αρχείο που έστειλε η ταμειακή μηχανή προς το ESEND έχει λάθος όνομα — π.χ. λάθος αριθμό χαρακτήρων ή λάθος τμήμα μέσα στο όνομα του αρχείου S.TXT/S.TMP. Αυτό είναι θέμα του firmware/λογισμικού της ταμειακής μηχανής, όχι κάτι που διορθώνει ο λογιστής χειροκίνητα — επικοινωνήστε με τον τεχνικό/πάροχο του ΦΗΜ.",
+   "en_plain": "The file that the cash register sent to ESEND has an invalid filename — e.g. the wrong number of characters or a wrong segment within the S.TXT/S.TMP filename. This is a firmware/cash-register software issue, not something an accountant fixes by hand — contact the technician/provider of the certified cash register (FHM)."
+  },
+  {
+   "space": "esend",
+   "code": 2,
+   "message_el": "Λάθος S/N Δ.Δ.",
+   "message_en": "Invalid device serial number",
+   "el_plain": "Ο σειριακός αριθμός (S/N) της ταμειακής μηχανής που στάλθηκε δεν είναι έγκυρος — π.χ. δεν είναι καταχωρημένος στο μητρώο της ΑΑΔΕ ή περιέχει μη λατινικούς χαρακτήρες. Ελέγξτε ότι η ταμειακή μηχανή είναι σωστά δηλωμένη/καταχωρημένη στην ΑΑΔΕ με τον ακριβή σειριακό αριθμό της.",
+   "en_plain": "The serial number (S/N) of the cash register that was sent is not valid — e.g. it isn't registered in AADE's registry, or it contains non-Latin characters. Check that the cash register is correctly declared/registered with AADE with its exact serial number."
+  },
+  {
+   "space": "esend",
+   "code": 3,
+   "message_el": "Το Ζ έχει ήδη υποβληθεί",
+   "message_en": "Z report already submitted",
+   "el_plain": "Το δελτίο ημερήσιας κλείσιμο (αναφορά Ζ) με αυτόν τον αριθμό έχει ήδη σταλεί στο ESEND — προσπαθείτε να το ξαναστείλετε. Η απάντηση περιλαμβάνει τον αριθμό του τελευταίου υποβληθέντος Ζ· συνήθως είναι θέμα διπλής αποστολής από το ΦΗΜ, όχι κάτι που χρειάζεται διόρθωση στα βιβλία.",
+   "en_plain": "The daily closing report (Z report) with this number has already been sent to ESEND — you're trying to resend it. The response includes the number of the last submitted Z report; this is usually a duplicate-submission issue at the cash register level, not something that needs correcting in the books."
+  },
+  {
+   "space": "esend",
+   "code": 4,
+   "message_el": "Λείπει το προηγούμενο Ζ",
+   "message_en": "Previous Z report missing",
+   "el_plain": "Η ταμειακή μηχανή προσπαθεί να στείλει ένα Ζ, αλλά λείπει το προηγούμενο Ζ που έπρεπε να έχει προηγηθεί — η σειρά αρίθμησης των ημερήσιων κλεισιμάτων έχει «κενό». Η απάντηση δείχνει τον αριθμό του τελευταίου Ζ που όντως παραλήφθηκε· χρειάζεται να βρεθεί/σταλεί το Ζ που λείπει πριν συνεχίσει η μηχανή κανονικά.",
+   "en_plain": "The cash register is trying to send a Z report, but the previous Z report that should have come before it is missing — there's a 'gap' in the daily closing sequence. The response shows the number of the last Z report actually received; the missing Z needs to be found/sent before the machine can continue normally."
+  },
+  {
+   "space": "esend",
+   "code": 5,
+   "message_el": "Πιθανό λάθος στην κωδικοποίηση/κρυπτογράφηση",
+   "message_en": "Probable encoding/encryption error",
+   "el_plain": "Τα δεδομένα που στάλθηκαν φαίνεται να έχουν πρόβλημα στην κρυπτογράφηση (AES-256) ή την κωδικοποίησή τους — πιθανό bug/απαρχαιωμένη έκδοση στο firmware της ταμειακής μηχανής. Χρειάζεται έλεγχος/ενημέρωση από τον τεχνικό του ΦΗΜ, δεν διορθώνεται από τον λογιστή.",
+   "en_plain": "The data sent appears to have a problem with its encryption (AES-256) or encoding — likely a bug/outdated version in the cash register's firmware. This needs to be checked/updated by the cash register's technician, not fixed by the accountant."
+  },
+  {
+   "space": "esend",
+   "code": 6,
+   "message_el": "Δεν συμφωνούν οι υπογραφές με το d.txt ή το d.tmp",
+   "message_en": "Signature mismatch against d.txt/d.tmp",
+   "el_plain": "Η ψηφιακή υπογραφή των δεδομένων δεν ταιριάζει με το αρχείο ημερήσιου κατακερματισμού (d.txt/d.tmp) — ένδειξη αλλοίωσης δεδομένων στη μεταφορά ή προβλήματος στο firmware. Τεχνικό θέμα της ταμειακής μηχανής/του παρόχου της, όχι λάθος καταχώρησης.",
+   "en_plain": "The digital signature of the data doesn't match the daily hash file (d.txt/d.tmp) — an indication of data corruption in transit or a firmware problem. A technical issue with the cash register/its provider, not a data-entry mistake."
+  },
+  {
+   "space": "esend",
+   "code": 7,
+   "message_el": "Πολύ γρήγορη αποστολή δεδομένων, επαναλάβατε",
+   "message_en": "Transmission too rapid, retry",
+   "el_plain": "Η ταμειακή μηχανή στέλνει δεδομένα πιο συχνά απ' όσο επιτρέπει το ESEND — ρυθμιστικό όριο (rate limit), όχι σφάλμα στα δεδομένα. Η λύση είναι απλά να ξαναπροσπαθήσει η μηχανή μετά από λίγο· αν επαναλαμβάνεται συνεχώς, είναι θέμα ρύθμισης χρονισμού στο firmware.",
+   "en_plain": "The cash register is sending data more frequently than ESEND allows — a rate limit, not a data error. The fix is simply for the machine to retry after a short while; if it keeps happening repeatedly, it's a timing-configuration issue in the firmware."
+  }
+ ],
+ "vendor_phrasings": [
+  {
+   "vendor": "Epsilon Net AE (software: EPSILONDIGITAL, registry row 4)",
+   "vendor_text": "Unexpected Technical Error",
+   "maps_to_aade_codes": [
+    206,
+    330,
+    "generic TechnicalError 'Unexpected condition error'"
+   ],
+   "disambiguation_needed": "Γενική φράση, καλύπτει τουλάχιστον 3 διαφορετικούς κωδικούς ΑΑΔΕ (206=τεχνικό σφάλμα γραμμής τιμολογίου, 330=τεχνικό σφάλμα γραμμής χαρακτηρισμού, ή το γενικό TechnicalError). Ρωτήστε σε ποια οθόνη/βήμα εμφανίστηκε το σφάλμα πριν απαντήσετε.",
+   "disambiguation_needed_en": "Generic phrase that collapses at least 3 different AADE codes (206 = invoice-line technical error, 330 = classification-line technical error, or the catch-all TechnicalError). Ask which screen/step the error appeared on before answering.",
+   "confidence": "medium — confirmed the vendor uses this generic wording, not confirmed which AADE code triggered a specific instance"
+  },
+  {
+   "vendor": "ENTERSOFTONE AE (software: SoftOne EINVOICING, registry row 1)",
+   "vendor_text": "Combination vatCategory {x}: Combination not found in initial invoice",
+   "maps_to_aade_codes": [
+    329
+   ],
+   "disambiguation_needed": "None",
+   "disambiguation_needed_en": "None — this is a near-verbatim match to AADE's official text for code 329. High-confidence, one-to-one mapping.",
+   "confidence": "high — exact text match against the v2.0.1 official spec"
+  }
+ ]
+}

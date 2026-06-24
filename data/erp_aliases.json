@@ -1,0 +1,350 @@
+{
+ "_purpose": "Crosswalk: vendor-specific error phrasing -> underlying AADE code(s) in aade_error_codes.json / delivery_note_error_codes.json. NOT a one-time finished table — grows every time a real vendor message is reported. Each vendor entry also documents WHERE to find the raw AADE API response if the vendor's UI normally hides/rewrites it, since that's the single highest-value content for the decoder (most ERPs log the raw response somewhere users never check).",
+ "_source_for_certified_list": "https://www.aade.gr/mydata/adeiodotimena-logismika-parohon-ilektronikis-timologisis (official AADE registry, pulled live via browser on 2026-06-23 — the page is JS-rendered, a plain WebFetch/curl cannot see the table, only a real browser DOM read works). 38 licensed software products from distinct ΥΠΑΗΕΣ-certified providers, no pagination — this is the full current list, not a sample. Columns: software product name, certified provider company, whether it supports e-Invoice for public contracts (Δημόσιες Συμβάσεις), whether it's an all-in-one cash register/POS.",
+ "certified_providers_full_list": [
+  {
+   "no": 1,
+   "software": "SoftOne EINVOICING",
+   "provider": "ENTERSOFTONE ΑΕ",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 2,
+   "software": "Entersoft e-Invoicing",
+   "provider": "ENTERSOFTONE ΑΕ",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 3,
+   "software": "IMPACT myDATA connect",
+   "provider": "Information systems IMPACT AE",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 4,
+   "software": "EPSILONDIGITAL",
+   "provider": "EPSILON NET AE",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 5,
+   "software": "timologisi.online",
+   "provider": "NOVUS CONCEPTUS Ο.Ε.",
+   "public_contracts": false,
+   "pos_allinone": true
+  },
+  {
+   "no": 6,
+   "software": "Oxygen-Pelatologio",
+   "provider": "CLOUD SERVICES I.K.E.",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 7,
+   "software": "Primer MyData",
+   "provider": "Primer Software ΙΚΕ",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 8,
+   "software": "Meg myData",
+   "provider": "ΙΛΥΔΑ ΠΛΗΡΟΦΟΡΙΚΗ Α.Ε.",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 9,
+   "software": "PROSVASISGO eInvoicing",
+   "provider": "PROSVASIS ΜΟΝΟΠΡΟΣΩΠΗ ΑΕΒΕ",
+   "public_contracts": false,
+   "pos_allinone": true
+  },
+  {
+   "no": 10,
+   "software": "MATRapidSign",
+   "provider": "ΜΑΤ ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ ΗΛΕΚΤΡΟΝΙΚΩΝ ΠΡΟΗΓΜΕΝΗΣ ΤΕΧΝΟΛΟΓΙΑΣ",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 11,
+   "software": "SIMPLY",
+   "provider": "SIMPLY ΗΛΕΚΤΡΟΝΙΚΕΣ ΥΠΗΡΕΣΙΕΣ IKE",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 12,
+   "software": "eskap",
+   "provider": "KAPPA DEVELOPMENT Ο.Ε.",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 13,
+   "software": "EMDI",
+   "provider": "SBZ IKE",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 14,
+   "software": "ONESIGN",
+   "provider": "ONESYS I.K.E",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 15,
+   "software": "Orian MyInvoices",
+   "provider": "ORIAN ΣΥΣΤΗΜΑΤΑ ΠΛΗΡΟΦΟΡΙΚΗΣ ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 16,
+   "software": "Pegasus e-invoicing",
+   "provider": "ΤΕΣΑΕ Α.Τ.Ε.",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 17,
+   "software": "Cloud CRM",
+   "provider": "Karpodinis Software ΑΕ",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 18,
+   "software": "Impact eInvoicing",
+   "provider": "Information systems IMPACT AE",
+   "public_contracts": false,
+   "pos_allinone": true
+  },
+  {
+   "no": 19,
+   "software": "Cloud T",
+   "provider": "ΤΣΟΥΚΑΚΗΣ ΜΟΝ. ΙΚΕ",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 20,
+   "software": "Parochos Online",
+   "provider": "Πάροχος Λύσεων Πληροφορικής Α.Ε.",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 21,
+   "software": "etimologiera",
+   "provider": "BRATNET E.E",
+   "public_contracts": true,
+   "pos_allinone": true
+  },
+  {
+   "no": 22,
+   "software": "iNVOICEsoft",
+   "provider": "INVOICESOFT ΜΟΝ. Ι.Κ.Ε.",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 23,
+   "software": "Invoice Portal",
+   "provider": "BUSINESS CLOUD EE",
+   "public_contracts": false,
+   "pos_allinone": true
+  },
+  {
+   "no": 24,
+   "software": "EDIWIN E-INVOICING",
+   "provider": "EDICOM GREECE ΜΟΝ. Ι.Κ.Ε",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 25,
+   "software": "InvoiceLink",
+   "provider": "MEGASOFT ΠΑΡΑΓΩΓΙΚΗ ΕΜΠΟΡΙΚΗ ΕΙΣΑΓΩΓΙΚΗ ΕΞΑΓΩΓΙΚΗ ΤΕΧΝΙΚΗ ΑΕ",
+   "public_contracts": true,
+   "pos_allinone": false
+  },
+  {
+   "no": 26,
+   "software": "FiscalSign",
+   "provider": "ΚΑΡΑΜΟΥΖΗΣ Κ ΚΑΝΕΛΛΟΠΟΥΛΟΥ Θ Ο Ε",
+   "public_contracts": false,
+   "pos_allinone": true
+  },
+  {
+   "no": 27,
+   "software": "Viva Fiscal",
+   "provider": "VIVA WALLET ΑΝΩΝΥΜΗ ΕΤΑΙΡΕΙΑ ΣΥΜΜΕΤΟΧΩΝ - ΑΝΑΠΤΥΞΗΣ ΛΟΓΙΣΜΙΚΟΥ",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 28,
+   "software": "E-ON RIX",
+   "provider": "E-ON INTEGRATION Α.Ε.",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 29,
+   "software": "Simple Invoicing",
+   "provider": "Β ΒΙΝΑRΥ ΑΕ",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 30,
+   "software": "WRAPP",
+   "provider": "WRAPP AE",
+   "public_contracts": false,
+   "pos_allinone": true
+  },
+  {
+   "no": 31,
+   "software": "iNVO Sign",
+   "provider": "ΓΕΩΡΓΑΚΟΠΟΥΛΟΣ Γ – ΚΑΡΙΝΟΣ Β Ο.Ε.",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 32,
+   "software": "CONTECH E-INVOICE PROVIDER",
+   "provider": "ΑΦΟΙ ΠΑΠΑΚΩΝΣΤΑΝΤΙΝΟΥ ΟΕ",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 33,
+   "software": "Elorus Fuse",
+   "provider": "ELORUS PRIVATE COMPANY",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 34,
+   "software": "ALPHA PSIFIAKI",
+   "provider": "Ι ΑΜΠΕΛΙΩΤΗΣ ΚΑΙ ΣΙΑ Ε Ε",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 35,
+   "software": "iTimologia",
+   "provider": "TECHNORAN A. E.",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 36,
+   "software": "CLOUDMATE INVOICE",
+   "provider": "CLOUDMATE WEB SERVICES Ο.Ε.",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 37,
+   "software": "E-Paroxos",
+   "provider": "GALEX E.E.",
+   "public_contracts": false,
+   "pos_allinone": false
+  },
+  {
+   "no": 38,
+   "software": "e-invoo",
+   "provider": "Methodoos ΙΚΕ",
+   "public_contracts": false,
+   "pos_allinone": false
+  }
+ ],
+ "_note_on_secondary_sources": "WebSearch/comparison articles earlier this session surfaced Epsilon Net (-> EPSILONDIGITAL, row 4), SoftOne (-> SoftOne EINVOICING, row 1), Entersoft (-> Entersoft e-Invoicing, row 2), Megasoft (-> InvoiceLink, row 25), Edicom (-> EDIWIN E-INVOICING, row 24), Elorus (-> Elorus Fuse, row 33). Workadu and Timologic from those secondary sources do NOT appear in the official registry above under those names — either rebranded, not yet certified, or operating under a parent company's certified product instead. Don't assume a popular vendor name maps to a registry row without checking; many small Greek ERPs white-label a certified provider's engine rather than being separately certified.",
+ "phrasings": [
+  {
+   "vendor": "Epsilon Net AE (software: EPSILONDIGITAL, registry row 4)",
+   "vendor_text": "Unexpected Technical Error",
+   "source": "kb.epsilonnet.gr/epsilonsmart/minymata-mydata-a-a-d-e/ (researched earlier this project)",
+   "maps_to_aade_codes": [
+    206,
+    330,
+    "generic TechnicalError 'Unexpected condition error'"
+   ],
+   "disambiguation_needed": "Γενική φράση, καλύπτει τουλάχιστον 3 διαφορετικούς κωδικούς ΑΑΔΕ (206=τεχνικό σφάλμα γραμμής τιμολογίου, 330=τεχνικό σφάλμα γραμμής χαρακτηρισμού, ή το γενικό TechnicalError). Ρωτήστε σε ποια οθόνη/βήμα εμφανίστηκε το σφάλμα πριν απαντήσετε.",
+   "disambiguation_needed_en": "Generic phrase that collapses at least 3 different AADE codes (206 = invoice-line technical error, 330 = classification-line technical error, or the catch-all TechnicalError). Ask which screen/step the error appeared on before answering.",
+   "disambiguation_needed_research_note_en": "Generic phrase, collapses at least 3 different AADE codes (206=Invoice line technical error, 330=Classification line technical error, or the catch-all TechnicalError). Ask which screen/step the error appeared on before answering.",
+   "confidence": "medium — confirmed the vendor uses this generic wording, not confirmed which AADE code triggered a specific instance",
+   "where_to_find_raw_response": "Not yet researched — TODO: check Epsilon Smart's 'Κατάσταση Διαβίβασης myDATA' / submission log screen for a raw API response viewer."
+  },
+  {
+   "vendor": "ENTERSOFTONE AE (software: SoftOne EINVOICING, registry row 1)",
+   "vendor_text": "Combination vatCategory {x}: Combination not found in initial invoice",
+   "source": "wiki.soft1.eu/space/SS5EL/189728997 (researched earlier this project)",
+   "maps_to_aade_codes": [
+    329
+   ],
+   "disambiguation_needed": "None",
+   "disambiguation_needed_en": "None — this is a near-verbatim match to AADE's official text for code 329. High-confidence, one-to-one mapping.",
+   "disambiguation_needed_research_note_en": "None — near-verbatim match to AADE's official text for code 329. High-confidence 1:1 mapping.",
+   "confidence": "high — exact text match against the v2.0.1 official spec",
+   "where_to_find_raw_response": "SoftOne's wiki (wiki.soft1.eu) publishes vendor-specific error explanations per code — worth checking directly for more codes before assuming a generic mapping is needed."
+  }
+ ],
+ "_unresearched_vendors": [
+  "IMPACT myDATA connect / Impact eInvoicing (Information systems IMPACT AE)",
+  "timologisi.online (NOVUS CONCEPTUS)",
+  "Oxygen-Pelatologio (CLOUD SERVICES)",
+  "Primer MyData (Primer Software)",
+  "Meg myData (ΙΛΥΔΑ ΠΛΗΡΟΦΟΡΙΚΗ)",
+  "PROSVASISGO eInvoicing (PROSVASIS)",
+  "MATRapidSign",
+  "SIMPLY",
+  "eskap (KAPPA DEVELOPMENT)",
+  "EMDI (SBZ)",
+  "ONESIGN (ONESYS)",
+  "Orian MyInvoices",
+  "Pegasus e-invoicing (ΤΕΣΑΕ)",
+  "Cloud CRM (Karpodinis Software)",
+  "Cloud T (ΤΣΟΥΚΑΚΗΣ)",
+  "Parochos Online",
+  "etimologiera (BRATNET)",
+  "iNVOICEsoft",
+  "Invoice Portal (BUSINESS CLOUD)",
+  "EDIWIN E-INVOICING (EDICOM GREECE)",
+  "InvoiceLink (MEGASOFT)",
+  "FiscalSign",
+  "Viva Fiscal (VIVA WALLET)",
+  "E-ON RIX",
+  "Simple Invoicing",
+  "WRAPP",
+  "iNVO Sign",
+  "CONTECH E-INVOICE PROVIDER",
+  "Elorus Fuse",
+  "ALPHA PSIFIAKI",
+  "iTimologia",
+  "CLOUDMATE INVOICE",
+  "E-Paroxos",
+  "e-invoo"
+ ],
+ "aade_own_tools": {
+  "products": [
+   "timologio.gov.gr (free invoicing web app)",
+   "myDATAapp (free mobile app)"
+  ],
+  "note": "Not in the certified-provider registry above — these are AADE's own free tools, not third-party ΥΠΑΗΕΣ-certified software. Errors shown here should already be raw official text, no vendor-translation layer to reverse. Referenced directly in aade_error_codes.json error codes 408 and 250."
+ },
+ "_next_steps": [
+  "Seed real vendor error screenshots/reports from Taxheaven λογιστικό φόρουμ and accountant Facebook groups (per PLAN.md step 6) — that's the actual source of new crosswalk entries, the registry above just tells you which 38 products to expect reports from.",
+  "When a new vendor error phrasing is reported, look it up against this registry first (which software/provider) before searching for the AADE code — most vendors only have 1-2 generic catch-all messages, so expect the same disambiguation problem as Epsilon Net above to repeat often."
+ ]
+}
